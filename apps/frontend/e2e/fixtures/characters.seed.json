@@ -1,0 +1,20 @@
+{
+  "characters": {
+    "ember": {
+      "id": "CHAR_01KR5EBPCPN4E54YPVHDZWTJWT",
+      "name": "E2E Character Ember"
+    },
+    "nyra": {
+      "id": "CHAR_01KR5EC6PDYQX31Y2QTMWTNGTF",
+      "name": "E2E Character Nyra"
+    },
+    "kael": {
+      "id": "CHAR_01KR5EDMQV4PXCH7SWV7YVJC9F",
+      "name": "E2E Character Kael"
+    },
+    "selene": {
+      "id": "CHAR_01KR5EDZPX8774RXN3H1ERQJH5",
+      "name": "E2E Character Selene"
+    }
+  }
+}
