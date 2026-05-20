@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 
 export function CharacterCreatePage() {
   return (
-    <div className="space-y-6 p-8">
+    <div data-testid="character-create-page" className="space-y-6 p-8">
       <div className="flex items-center gap-4">
         <Link to="/characters">
           <Button variant="ghost" size="sm" className="flex items-center gap-2">

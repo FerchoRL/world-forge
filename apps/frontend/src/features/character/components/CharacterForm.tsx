@@ -217,7 +217,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
         confirmVariant="default"
       />
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form data-testid={`character-form-${mode}`} onSubmit={handleSubmit} className="space-y-6">
         {validationError && (
           <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {validationError}
@@ -235,6 +235,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
               </label>
               <Input
                 id="name"
+                data-testid="character-name-input"
                 value={values.name}
                 onChange={(event) => setField('name', event.target.value)}
                 placeholder="Enter character name"
@@ -248,6 +249,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
               </label>
               <textarea
                 id="identity"
+                data-testid="character-identity-input"
                 value={values.identity}
                 onChange={(event) => setField('identity', event.target.value)}
                 placeholder="Describe the character identity"
@@ -263,6 +265,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
                 </label>
                 <select
                   id="status"
+                  data-testid="character-status-select"
                   value={values.status}
                   onChange={(event) => setField('status', event.target.value as 'DRAFT' | 'ACTIVE')}
                   className="h-10 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm"
@@ -290,6 +293,8 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
                     return (
                       <Button
                         key={category}
+                        data-testid={`character-category-${category}`}
+                        aria-pressed={isSelected}
                         type="button"
                         variant={isSelected ? 'default' : 'outline'}
                         size="sm"
@@ -312,11 +317,12 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
           <CardContent className="space-y-4">
             <div className="flex gap-2">
               <Input
+                data-testid="character-inspiration-input"
                 value={newInspiration}
                 onChange={(event) => setNewInspiration(event.target.value)}
                 placeholder="Add an inspiration"
               />
-              <Button type="button" variant="outline" onClick={addInspiration}>
+              <Button data-testid="character-add-inspiration-button" type="button" variant="outline" onClick={addInspiration}>
                 <Plus className="mr-1 h-4 w-4" />
                 Add
               </Button>
@@ -331,10 +337,12 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
                 {values.inspirations.map((inspiration, index) => (
                   <div
                     key={`${inspiration}-${index}`}
+                    data-testid="character-inspiration-item"
                     className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 px-3 py-2"
                   >
                     <span className="text-sm text-zinc-700">{inspiration}</span>
                     <Button
+                      data-testid="character-remove-inspiration-button"
                       type="button"
                       variant="ghost"
                       size="sm"
@@ -361,6 +369,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
               </label>
               <Input
                 id="image"
+                data-testid="character-image-input"
                 value={values.image}
                 onChange={(event) => setField('image', event.target.value)}
                 placeholder="Optional image reference"
@@ -373,6 +382,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
               </label>
               <textarea
                 id="notes"
+                data-testid="character-notes-input"
                 value={values.notes}
                 onChange={(event) => setField('notes', event.target.value)}
                 placeholder="Additional notes"
@@ -384,11 +394,11 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
 
         <div className="flex justify-end gap-3">
           {onCancel && (
-            <Button type="button" variant="outline" onClick={onCancel} disabled={submitting}>
+            <Button data-testid="character-cancel-button" type="button" variant="outline" onClick={onCancel} disabled={submitting}>
               Cancel
             </Button>
           )}
-          <Button type="submit" disabled={submitting}>
+          <Button data-testid="character-submit-button" type="submit" disabled={submitting}>
             {submitting ? 'Saving...' : mode === 'create' ? 'Create Character' : 'Save Changes'}
           </Button>
         </div>
