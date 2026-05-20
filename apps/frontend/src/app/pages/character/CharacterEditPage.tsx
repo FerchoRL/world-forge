@@ -141,10 +141,15 @@ export function CharacterEditPage() {
       />
 
       {selectedCharacter && selectedCharacter.id === id && selectedCharacter.status !== 'ARCHIVED' && (
-        <div className="space-y-6 p-8">
+        <div data-testid="character-edit-page" className="space-y-6 p-8">
           <div className="flex items-center gap-4">
             <Link to={`/characters/${selectedCharacter.id}`}>
-              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+              <Button
+                data-testid="character-edit-back-button"
+                variant="ghost"
+                size="sm"
+                className="flex items-center gap-2"
+              >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Character
               </Button>
@@ -159,6 +164,7 @@ export function CharacterEditPage() {
           <div className="space-y-2">
             <p className="text-sm font-medium text-zinc-700">Current status</p>
             <Badge
+              data-testid="character-edit-current-status"
               variant="secondary"
               className={getCharacterStatusClass(selectedCharacter.status)}
             >
