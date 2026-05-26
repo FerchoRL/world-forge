@@ -1,21 +1,15 @@
 import { expect, test } from '@playwright/test'
 
-import { getCharacterSeedByIndex } from '../../utils/characterSeed'
+import { characterSeeds  } from '../../utils/characterSeed'
+import { gotoCharactersPage } from '../../utils/navigation'
 
 test.describe('Character edit critical', () => {
   test('should open edit character page and display seed data correctly', async ({ page }) => {
     // Use a stable seeded record so the test can search and validate a known character.
-    const seedCharacter = getCharacterSeedByIndex(0)
-
-    await page.goto('/')
-
-    await expect(page.getByTestId('app-sidebar')).toBeVisible()
+    const seedCharacter = characterSeeds.ember
 
     // Reach the module through the same navigation path a user uses from the dashboard.
-    await page.getByTestId('sidebar-nav-characters').click()
-
-    await expect(page).toHaveURL('/characters')
-    await expect(page.getByTestId('characters-page')).toBeVisible()
+    await gotoCharactersPage(page)
     await expect(page.getByTestId('characters-table')).toBeVisible()
 
     // Search by name and wait on rendered UI state instead of inspecting network responses.

@@ -12,31 +12,10 @@ interface CharacterSeedFile {
 
 const characterSeedPath = fileURLToPath(new URL('../fixtures/characters.seed.json', import.meta.url))
 
-function readCharacterSeeds(): CharacterSeedEntry[] {
-  const seedFile = JSON.parse(readFileSync(characterSeedPath, 'utf-8')) as CharacterSeedFile
-
-  return Object.values(seedFile.characters)
+function readCharacterSeedFile(): CharacterSeedFile {
+  return JSON.parse(readFileSync(characterSeedPath, 'utf-8')) as CharacterSeedFile
 }
 
-// Reads the shared Character seed fixture so E2E specs can target stable records.
-export function getCharacterSeed(key: string): CharacterSeedEntry {
-  const seedFile = JSON.parse(readFileSync(characterSeedPath, 'utf-8')) as CharacterSeedFile
-  const seedCharacter = seedFile.characters[key]
+export const characterSeeds = readCharacterSeedFile().characters
 
-  if (!seedCharacter) {
-    throw new Error(`Character seed '${key}' was not found in characters.seed.json`)
-  }
-
-  return seedCharacter
-}
-
-export function getCharacterSeedByIndex(index: number): CharacterSeedEntry {
-  const characters = readCharacterSeeds()
-  const seedCharacter = characters[index]
-
-  if (!seedCharacter) {
-    throw new Error(`Character seed at index ${index} was not found in characters.seed.json`)
-  }
-
-  return seedCharacter
-}
+// Return as { id: '', name: '' } for easy consumption in tests, but the seed file can be structured in a way that supports additional metadata if needed in the future.
