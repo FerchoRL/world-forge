@@ -10,7 +10,7 @@ interface CharacterSeedFile {
   characters: Record<string, CharacterSeedEntry>
 }
 
-const characterSeedPath = fileURLToPath(new URL('../fixtures/characters.seed.json', import.meta.url))
+const characterSeedPath = fileURLToPath(new URL('../test-data/character/characters.seed.json', import.meta.url))
 
 function readCharacterSeedFile(): CharacterSeedFile {
   return JSON.parse(readFileSync(characterSeedPath, 'utf-8')) as CharacterSeedFile

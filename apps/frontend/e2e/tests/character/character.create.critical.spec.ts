@@ -1,35 +1,19 @@
-import { type Page } from '@playwright/test'
-
 import { expect, test } from '../../fixtures/characterFixtures'
-import { buildCharacter, type CharacterCreateData } from '../../utils/characterFactory'
+import { buildCharacter } from '../../utils/characterFactory'
 import { gotoCharactersPage } from '../../utils/navigation'
 
-async function expectCharacterDetail(
-  characterDetailPage: {
-    expectLoaded(): Promise<void>
-    expectCharacter(character: CharacterCreateData): Promise<void>
-    expectEditAvailable(): Promise<void>
-    expectActionsForStatus(status: CharacterCreateData['status']): Promise<void>
+const createCharacterCases = [
+  {
+    title: 'CHAR-CREATE-CRIT-01 — Create Character with default status',
+    overrides: {},
   },
-  character: CharacterCreateData,
-) {
-  await characterDetailPage.expectLoaded()
-  await characterDetailPage.expectCharacter(character)
-  await characterDetailPage.expectEditAvailable()
-  await characterDetailPage.expectActionsForStatus(character.status)
-}
-
-async function createCharacter(
-  charactersPage: { expectLoaded(): Promise<void>; clickNew(): Promise<void> },
-  characterCreatePage: { expectLoaded(): Promise<void>; fillForm(character: CharacterCreateData): Promise<void>; submit(): Promise<void> },
-  character: CharacterCreateData,
-) {
-  await charactersPage.expectLoaded()
-  await charactersPage.clickNew()
-  await characterCreatePage.expectLoaded()
-  await characterCreatePage.fillForm(character)
-  await characterCreatePage.submit()
-}
+  {
+    title: 'CHAR-CREATE-CRIT-02 — Create Character with ACTIVE status',
+    overrides: {
+      status: 'ACTIVE' as const,
+    },
+  },
+] as const
 
 // Critical coverage for Character create focuses on the real create -> detail
 // -> list persistence flow for the main happy-path scenarios.
@@ -38,37 +22,33 @@ test.describe('Character create critical', () => {
     await gotoCharactersPage(page)
   })
 
-  test('CHAR-CREATE-CRIT-01 — Create Character with default status', async ({ page, charactersPage, characterCreatePage, characterDetailPage }) => {
-    const createdCharacter = buildCharacter()
+  createCharacterCases.forEach(({ title, overrides }) => {
+    test(title, async ({ page, charactersPage, characterCreatePage, characterDetailPage }) => {
+      const createdCharacter = buildCharacter(overrides)
 
-    await createCharacter(charactersPage, characterCreatePage, createdCharacter)
+      await charactersPage.expectLoaded()
+      await charactersPage.clickNew()
+      await characterCreatePage.expectLoaded()
+      await characterCreatePage.fillForm(createdCharacter)
+      await characterCreatePage.submit()
 
-    await expectCharacterDetail(characterDetailPage, createdCharacter)
+      await characterDetailPage.expectLoaded()
+      await characterDetailPage.expectCharacter(createdCharacter)
+      await characterDetailPage.expectEditAvailable()
+      await characterDetailPage.expectActionsForStatus(createdCharacter.status)
 
-    await page.reload()
+      await page.reload()
 
-    await expectCharacterDetail(characterDetailPage, createdCharacter)
+      await characterDetailPage.expectLoaded()
+      await characterDetailPage.expectCharacter(createdCharacter)
+      await characterDetailPage.expectEditAvailable()
+      await characterDetailPage.expectActionsForStatus(createdCharacter.status)
 
-    await characterDetailPage.clickBack()
+      await characterDetailPage.clickBack()
 
-    await charactersPage.expectLoaded()
-    await charactersPage.searchByName(createdCharacter.name)
-    await charactersPage.expectCharacterInList(createdCharacter.name)
-  })
-
-  test('CHAR-CREATE-CRIT-02 — Create Character with ACTIVE status', async ({ charactersPage, characterCreatePage, characterDetailPage }) => {
-    const createdCharacter = buildCharacter({
-        status: 'ACTIVE',
+      await charactersPage.expectLoaded()
+      await charactersPage.searchByName(createdCharacter.name)
+      await charactersPage.expectCharacterInList(createdCharacter.name)
     })
-
-    await createCharacter(charactersPage, characterCreatePage, createdCharacter)
-
-    await expectCharacterDetail(characterDetailPage, createdCharacter)
-
-    await characterDetailPage.clickBack()
-
-    await charactersPage.expectLoaded()
-    await charactersPage.searchByName(createdCharacter.name)
-    await charactersPage.expectCharacterInList(createdCharacter.name)
   })
 })
