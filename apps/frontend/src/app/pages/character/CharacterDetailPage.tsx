@@ -225,10 +225,15 @@ export function CharacterDetailPage() {
             />
 
             {selectedCharacter && (
-                <div className="p-8">
+                <div data-testid="character-detail-page" className="p-8">
                     <div className="mb-6 flex items-center gap-4">
                         <Link to="/characters">
-                            <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                            <Button
+                                data-testid="character-detail-back-button"
+                                variant="ghost"
+                                size="sm"
+                                className="flex items-center gap-2"
+                            >
                                 <ArrowLeft className="h-4 w-4" />
                                 Back to Characters
                             </Button>
@@ -237,10 +242,11 @@ export function CharacterDetailPage() {
 
                     <div className="mb-6 flex items-start justify-between">
                         <div>
-                            <h1 className="mb-2 text-3xl">{selectedCharacter.name}</h1>
+                            <h1 data-testid="character-detail-name" className="mb-2 text-3xl">{selectedCharacter.name}</h1>
 
                             <div className="flex items-center gap-2">
                                 <Badge
+                                    data-testid="character-detail-status"
                                     variant="secondary"
                                     className={getCharacterStatusClass(selectedCharacter.status)}
                                 >
@@ -314,7 +320,7 @@ export function CharacterDetailPage() {
                                 <CardTitle>Identity</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="leading-relaxed text-zinc-700">{selectedCharacter.identity}</p>
+                                <p data-testid="character-detail-identity" className="leading-relaxed text-zinc-700">{selectedCharacter.identity}</p>
                             </CardContent>
                         </Card>
 
@@ -324,7 +330,7 @@ export function CharacterDetailPage() {
                             </CardHeader>
                             <CardContent>
                                 {selectedCharacter.categories.length > 0 ? (
-                                    <div className="flex flex-wrap gap-2">
+                                    <div data-testid="character-detail-categories" className="flex flex-wrap gap-2">
                                         {selectedCharacter.categories.map((category) => (
                                             <Badge key={category} variant="secondary">
                                                 {category}
@@ -343,7 +349,7 @@ export function CharacterDetailPage() {
                             </CardHeader>
                             <CardContent>
                                 {selectedCharacter.inspirations.length > 0 ? (
-                                    <div className="flex flex-wrap gap-2">
+                                    <div data-testid="character-detail-inspirations" className="flex flex-wrap gap-2">
                                         {selectedCharacter.inspirations.map((item, index) => (
                                             <Badge key={`${item}-${index}`} variant="secondary">
                                                 {item}
@@ -361,7 +367,7 @@ export function CharacterDetailPage() {
                                 <CardTitle>Notes</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="leading-relaxed text-zinc-700">{selectedCharacter.notes ?? '—'}</p>
+                                <p data-testid="character-detail-notes" className="leading-relaxed text-zinc-700">{selectedCharacter.notes ?? '—'}</p>
                             </CardContent>
                         </Card>
 
@@ -370,7 +376,7 @@ export function CharacterDetailPage() {
                                 <CardTitle>Image Reference</CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <p className="leading-relaxed text-zinc-700">{selectedCharacter.image ?? '—'}</p>
+                                <p data-testid="character-detail-image" className="leading-relaxed text-zinc-700">{selectedCharacter.image ?? '—'}</p>
                             </CardContent>
                         </Card>
                     </div>

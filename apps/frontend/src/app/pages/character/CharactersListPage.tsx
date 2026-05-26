@@ -76,7 +76,7 @@ export function CharactersListPage() {
         confirmVariant="default"
       />
 
-      <div className="p-8 space-y-6">
+      <div data-testid="characters-page" className="p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl mb-2">Characters</h1>
@@ -85,7 +85,11 @@ export function CharactersListPage() {
           </p>
         </div>
 
-        <Button className="flex items-center gap-2" onClick={() => navigate('/characters/new')}>
+        <Button
+          data-testid="characters-new-button"
+          className="flex items-center gap-2"
+          onClick={() => navigate('/characters/new')}
+        >
           <Plus className="w-4 h-4" />
           New Character
         </Button>
@@ -96,6 +100,7 @@ export function CharactersListPage() {
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
             <Input
+              data-testid="characters-search-input"
               placeholder="Search characters..."
               className="pl-10"
               value={searchTerm}
@@ -104,6 +109,7 @@ export function CharactersListPage() {
           </div>
 
           <select
+            data-testid="characters-status-filter"
             className="px-4 py-2 border border-zinc-300 rounded-md bg-white text-sm"
             value={statusFilter}
             onChange={(e) =>
@@ -118,8 +124,8 @@ export function CharactersListPage() {
         </div>
       </div>
 
-      <div className="bg-white border border-zinc-200 rounded-lg overflow-x-auto">
-        <Table className="table-fixed min-w-290">
+      <div data-testid="characters-table-wrapper" className="bg-white border border-zinc-200 rounded-lg overflow-x-auto">
+        <Table data-testid="characters-table" className="table-fixed min-w-290">
           <TableHeader>
             <TableRow>
               <TableHead className="w-40">Name</TableHead>
@@ -144,7 +150,7 @@ export function CharactersListPage() {
             )}
 
             {characters.map((character: CharacterListItem) => (
-              <TableRow key={character.id}>
+              <TableRow key={character.id} data-testid={`character-row-${character.id}`}>
                 <TableCell className="w-40 truncate">
                   {character.name}
                 </TableCell>
@@ -185,6 +191,7 @@ export function CharactersListPage() {
                 <TableCell className="w-40">
                   <div className="flex items-center justify-end gap-2 whitespace-nowrap">
                     <Button
+                      data-testid={`character-view-button-${character.id}`}
                       variant="ghost"
                       size="sm"
                       className="flex items-center gap-1"
@@ -197,6 +204,7 @@ export function CharactersListPage() {
                     </Button>
 
                     <Button
+                      data-testid={`character-edit-button-${character.id}`}
                       variant="ghost"
                       size="sm"
                       className="flex items-center gap-1"
@@ -229,6 +237,7 @@ export function CharactersListPage() {
       {hasMore && (
         <div className="flex justify-center mt-6">
           <Button
+            data-testid="characters-load-more-button"
             onClick={loadMoreCharacters}
             disabled={charactersLoading}
           >
