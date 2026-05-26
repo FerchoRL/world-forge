@@ -15,11 +15,13 @@ test.describe('Character edit critical', () => {
     await charactersPage.searchByName(seedCharacter.name)
     await charactersPage.clickEditForCharacter(seedCharacter.name)
 
-  // Validate route shape and seeded id, then confirm the edit shell is fully rendered.
-    expect(page.url()).toContain(seedCharacter.id)
+    // Validate route shape and seeded id, then confirm the edit shell is fully rendered.
+    await expect(page).toHaveURL(
+      new RegExp(seedCharacter.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')),
+    )
     await characterEditPage.expectLoaded()
 
-  // Only assert exact values when they are stable in the seed; for the rest, verify visible form affordances.
+    // Only assert exact values when they are stable in the seed; for the rest, verify visible form affordances.
     await characterEditPage.expectCurrentStatusVisible()
     await characterEditPage.expectName(seedCharacter.name)
     await characterEditPage.expectIdentityVisible()

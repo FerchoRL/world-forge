@@ -63,6 +63,9 @@ Archivo `.env`:
 PORT=3001
 DNS_SERVERS=8.8.8.8,1.1.1.1
 MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_HOST>/worldforge
+MONGO_SERVER_SELECTION_TIMEOUT_MS=5000
+MONGO_CONNECT_TIMEOUT_MS=5000
+MONGO_SOCKET_TIMEOUT_MS=10000
 ```
 
 Archivo `.env.test`:
@@ -71,9 +74,18 @@ Archivo `.env.test`:
 PORT=3002
 DNS_SERVERS=8.8.8.8,1.1.1.1
 MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_HOST>/worldforge_test
+MONGO_SERVER_SELECTION_TIMEOUT_MS=5000
+MONGO_CONNECT_TIMEOUT_MS=5000
+MONGO_SOCKET_TIMEOUT_MS=10000
 ```
 
 `DNS_SERVERS` se usa como fallback local cuando Node no logra resolver el registro SRV de MongoDB Atlas con el DNS del sistema.
+
+Los timeouts de Mongo son opcionales. Si no se definen, el backend usa estos defaults:
+
+- `MONGO_SERVER_SELECTION_TIMEOUT_MS=5000`
+- `MONGO_CONNECT_TIMEOUT_MS=5000`
+- `MONGO_SOCKET_TIMEOUT_MS=10000`
 
 ## Health Check
 

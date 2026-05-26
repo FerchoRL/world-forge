@@ -28,7 +28,7 @@ export class CharactersPage {
   }
 
   private get rows(): Locator {
-    return this.table.getByRole('row')
+    return this.table.locator('[data-testid^="character-row-"]')
   }
 
   async expectLoaded() {
@@ -50,7 +50,7 @@ export class CharactersPage {
   }
 
   rowByName(name: string): Locator {
-    return this.table.getByRole('row').filter({ hasText: name })
+    return this.rows.filter({ hasText: name })
   }
 
   async expectCharacterInList(name: string) {
