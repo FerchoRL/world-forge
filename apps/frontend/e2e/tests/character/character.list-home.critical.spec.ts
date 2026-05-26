@@ -1,13 +1,9 @@
-import { expect, test } from '@playwright/test'
-
-import { CharactersPage } from '../../pages/character/CharactersPage'
+import { expect, test } from '../../fixtures/characterFixtures'
 
 // Critical coverage for the Character list home verifies that the module shell
 // loads real data and that pagination appends more records.
 test.describe('Character list home critical', () => {
-  test('should load characters page and display existing characters', async ({ page }) => {
-    const charactersPage = new CharactersPage(page)
-
+  test('should load characters page and display existing characters', async ({ page, charactersPage }) => {
     await page.goto('/characters')
 
     await charactersPage.expectLoaded()

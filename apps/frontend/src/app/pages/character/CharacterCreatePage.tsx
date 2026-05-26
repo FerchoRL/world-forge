@@ -10,7 +10,7 @@ export function CharacterCreatePage() {
     <div data-testid="character-create-page" className="space-y-6 p-8">
       <div className="flex items-center gap-4">
         <Link to="/characters">
-          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+          <Button data-testid="character-create-back-button" variant="ghost" size="sm" className="flex items-center gap-2">
             <ArrowLeft className="h-4 w-4" />
             Back to Characters
           </Button>

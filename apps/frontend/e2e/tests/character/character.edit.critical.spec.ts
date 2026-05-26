@@ -1,13 +1,9 @@
-import { expect, test } from '@playwright/test'
-
-import { CharactersPage } from '../../pages/character/CharactersPage'
+import { expect, test } from '../../fixtures/characterFixtures'
 import { characterSeeds  } from '../../utils/characterSeed'
 import { gotoCharactersPage } from '../../utils/navigation'
 
 test.describe('Character edit critical', () => {
-  test('should open edit character page and display seed data correctly', async ({ page }) => {
-    const charactersPage = new CharactersPage(page)
-
+  test('should open edit character page and display seed data correctly', async ({ page, charactersPage }) => {
     // Use a stable seeded record so the test can search and validate a known character.
     const seedCharacter = characterSeeds.ember
 

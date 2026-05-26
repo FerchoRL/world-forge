@@ -1,6 +1,5 @@
-import { expect, test } from '@playwright/test'
-
-import { CharactersPage } from '../../pages/character/CharactersPage'
+import { expectRequiredFieldValidation } from '../../assertions/nativeValidation'
+import { expect, test } from '../../fixtures/characterFixtures'
 import { gotoCharactersPage } from '../../utils/navigation'
 
 function generateCharacterName() {
@@ -12,64 +11,33 @@ test.describe('Character create validation', () => {
 		await gotoCharactersPage(page)
 	})
 
-	test('CHAR-CREATE-VALID-01 — Validate create character form contract', async ({ page }) => {
-		const charactersPage = new CharactersPage(page)
-		const nameInput = page.getByTestId('character-name-input')
-		const identityInput = page.getByTestId('character-identity-input')
+	test('CHAR-CREATE-VALID-01 — Validate create character form contract', async ({ page, charactersPage, characterCreatePage }) => {
 
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
-		await expect(page.getByTestId('character-create-page')).toBeVisible()
-		await expect(page.getByTestId('character-form-create')).toBeVisible()
-		await expect(page.getByTestId('character-status-select')).toHaveValue('DRAFT')
-		await expect(page.getByTestId('character-submit-button')).toHaveText('Create Character')
+		await characterCreatePage.expectLoaded()
+		await characterCreatePage.expectDefaultStatus()
 
 		// Name and identity use native browser validation via required fields.
-		await page.getByTestId('character-submit-button').click()
-		await expect(nameInput).toBeFocused()
-		await expect
-			.poll(async () => {
-				return nameInput.evaluate((element) => {
-					const input = element as HTMLInputElement
-					return {
-						valueMissing: input.validity.valueMissing,
-						validationMessage: input.validationMessage,
-					}
-				})
-			})
-			.toMatchObject({
-				valueMissing: true,
-			})
+		await characterCreatePage.submit()
+		await expect(page.getByTestId('character-name-input')).toBeFocused()
+		await expectRequiredFieldValidation(page.getByTestId('character-name-input'))
 
-		await nameInput.fill(generateCharacterName())
-		await page.getByTestId('character-submit-button').click()
-		await expect(identityInput).toBeFocused()
-		await expect
-			.poll(async () => {
-				return identityInput.evaluate((element) => {
-					const input = element as HTMLTextAreaElement
-					return {
-						valueMissing: input.validity.valueMissing,
-						validationMessage: input.validationMessage,
-					}
-				})
-			})
-			.toMatchObject({
-				valueMissing: true,
-			})
+		await characterCreatePage.fillName(generateCharacterName())
+		await characterCreatePage.submit()
+		await expect(page.getByTestId('character-identity-input')).toBeFocused()
+		await expectRequiredFieldValidation(page.getByTestId('character-identity-input'))
 
-		await identityInput.fill('Validation identity for create character form')
+		await characterCreatePage.fillIdentity('Validation identity for create character form')
 		// Categories and inspirations are validated by the React submit handler.
-		await page.getByTestId('character-submit-button').click()
+		await characterCreatePage.submit()
 		await expect(page.getByText('At least one category is required')).toBeVisible()
 
-		await page.getByTestId('character-category-Protector').click()
-		await page.getByTestId('character-submit-button').click()
+		await characterCreatePage.selectCategory('Protector')
+		await characterCreatePage.submit()
 		await expect(page.getByText('At least one inspiration is required')).toBeVisible()
 
-		await page.getByTestId('character-inspiration-input').fill('Validation inspiration')
-		await page.getByTestId('character-add-inspiration-button').click()
-		await expect(page.getByTestId('character-inspiration-item')).toContainText('Validation inspiration')
+		await characterCreatePage.addInspiration('Validation inspiration')
 	})
 })
