@@ -1,34 +1,23 @@
 import { expect, test } from '@playwright/test'
 
+import { CharactersPage } from '../../pages/character/CharactersPage'
 import { characterSeeds  } from '../../utils/characterSeed'
 import { gotoCharactersPage } from '../../utils/navigation'
 
 test.describe('Character edit critical', () => {
   test('should open edit character page and display seed data correctly', async ({ page }) => {
+    const charactersPage = new CharactersPage(page)
+
     // Use a stable seeded record so the test can search and validate a known character.
     const seedCharacter = characterSeeds.ember
 
     // Reach the module through the same navigation path a user uses from the dashboard.
     await gotoCharactersPage(page)
-    await expect(page.getByTestId('characters-table')).toBeVisible()
+    await charactersPage.expectLoaded()
 
     // Search by name and wait on rendered UI state instead of inspecting network responses.
-    await page.getByTestId('characters-search-input').fill(seedCharacter.name)
-
-    const characterRow = page
-      .getByTestId('characters-table')
-      .getByRole('row')
-      .filter({ hasText: seedCharacter.name })
-
-    // The filtered row is the source of truth for the record we want to edit.
-    await expect(
-      characterRow,
-      `Expected exactly one rendered row for seed character ${seedCharacter.name} after searching by name`,
-    ).toHaveCount(1)
-    await expect(characterRow).toBeVisible()
-    await expect(characterRow).toContainText(seedCharacter.name)
-
-    await characterRow.getByRole('button', { name: 'Edit' }).click()
+    await charactersPage.searchByName(seedCharacter.name)
+    await charactersPage.clickEditForCharacter(seedCharacter.name)
 
   // Validate route shape and seeded id, then confirm the edit shell is fully rendered.
     await expect(page).toHaveURL(/\/edit$/)

@@ -1,13 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { CharactersPage } from '../../pages/character/CharactersPage'
 import { buildCharacter, type CharacterCreateData } from '../../utils/characterFactory'
 import { gotoCharactersPage } from '../../utils/navigation'
-
-async function expectCharactersPage(page: Page) {
-  await expect(page).toHaveURL('/characters')
-  await expect(page.getByRole('heading', { name: 'Characters', level: 1 })).toBeVisible()
-  await expect(page.getByTestId('characters-table')).toBeVisible()
-}
 
 async function expectCharacterDetail(page: Page, character: CharacterCreateData) {
   await expect(page).toHaveURL(/\/characters\/[^/]+$/)
@@ -46,28 +41,13 @@ async function fillCharacterForm(page: Page, character: CharacterCreateData) {
   await page.getByTestId('character-image-input').fill(character.image)
 }
 
-async function createCharacter(page: Page, character: CharacterCreateData) {
-  await expectCharactersPage(page)
-
-  await page.getByTestId('characters-new-button').click()
-  await expect(page).toHaveURL('/characters/new')
+async function createCharacter(page: Page, charactersPage: CharactersPage, character: CharacterCreateData) {
+  await charactersPage.expectLoaded()
+  await charactersPage.clickNew()
 
   await fillCharacterForm(page, character)
 
   await page.getByTestId('character-submit-button').click()
-}
-
-async function expectCharacterInList(page: Page, character: CharacterCreateData) {
-  await page.getByTestId('characters-search-input').fill(character.name)
-
-  const characterRow = page
-    .getByTestId('characters-table')
-    .getByRole('row')
-    .filter({ hasText: character.name })
-
-  await expect(characterRow).toHaveCount(1)
-  await expect(characterRow).toBeVisible()
-  await expect(characterRow).toContainText(character.name)
 }
 
 // Critical coverage for Character create focuses on the real create -> detail
@@ -78,9 +58,10 @@ test.describe('Character create critical', () => {
   })
 
   test('CHAR-CREATE-CRIT-01 — Create Character with default status', async ({ page }) => {
+    const charactersPage = new CharactersPage(page)
     const createdCharacter = buildCharacter()
 
-    await createCharacter(page, createdCharacter)
+    await createCharacter(page, charactersPage, createdCharacter)
 
     await expectCharacterDetail(page, createdCharacter)
 
@@ -90,23 +71,26 @@ test.describe('Character create critical', () => {
 
     await page.getByTestId('character-detail-back-button').click()
 
-    await expectCharactersPage(page)
-    await expectCharacterInList(page, createdCharacter)
+    await charactersPage.expectLoaded()
+    await charactersPage.searchByName(createdCharacter.name)
+    await charactersPage.expectCharacterInList(createdCharacter.name)
   })
 
   test('CHAR-CREATE-CRIT-02 — Create Character with ACTIVE status', async ({ page }) => {
+    const charactersPage = new CharactersPage(page)
 
     const createdCharacter = buildCharacter({
         status: 'ACTIVE',
     })
 
-    await createCharacter(page, createdCharacter)
+    await createCharacter(page, charactersPage, createdCharacter)
 
     await expectCharacterDetail(page, createdCharacter)
 
     await page.getByTestId('character-detail-back-button').click()
 
-    await expectCharactersPage(page)
-    await expectCharacterInList(page, createdCharacter)
+    await charactersPage.expectLoaded()
+    await charactersPage.searchByName(createdCharacter.name)
+    await charactersPage.expectCharacterInList(createdCharacter.name)
   })
 })

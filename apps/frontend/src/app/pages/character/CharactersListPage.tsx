@@ -109,6 +109,7 @@ export function CharactersListPage() {
           </div>
 
           <select
+            data-testid="characters-status-filter"
             className="px-4 py-2 border border-zinc-300 rounded-md bg-white text-sm"
             value={statusFilter}
             onChange={(e) =>

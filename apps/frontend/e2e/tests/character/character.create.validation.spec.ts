@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import { CharactersPage } from '../../pages/character/CharactersPage'
 import { gotoCharactersPage } from '../../utils/navigation'
 
 function generateCharacterName() {
@@ -12,12 +13,13 @@ test.describe('Character create validation', () => {
 	})
 
 	test('CHAR-CREATE-VALID-01 — Validate create character form contract', async ({ page }) => {
+		const charactersPage = new CharactersPage(page)
 		const nameInput = page.getByTestId('character-name-input')
 		const identityInput = page.getByTestId('character-identity-input')
 
-		await page.getByTestId('characters-new-button').click()
+		await charactersPage.expectLoaded()
+		await charactersPage.clickNew()
 
-		await expect(page).toHaveURL('/characters/new')
 		await expect(page.getByTestId('character-create-page')).toBeVisible()
 		await expect(page.getByTestId('character-form-create')).toBeVisible()
 		await expect(page.getByTestId('character-status-select')).toHaveValue('DRAFT')
