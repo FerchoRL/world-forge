@@ -124,6 +124,8 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
 
     const name = values.name.trim()
     const identity = values.identity.trim()
+    const notes = values.notes.trim()
+    const image = values.image.trim()
     const inspirations = values.inspirations
       .map((item) => item.trim())
       .filter((item) => item.length > 0)
@@ -148,6 +150,11 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
       return
     }
 
+    if (values.notes.length > 0 && notes.length === 0) {
+      setValidationError('Notes cannot be empty')
+      return
+    }
+
     setSubmitting(true)
 
     try {
@@ -157,8 +164,8 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
           identity,
           categories: values.categories,
           inspirations,
-          notes: values.notes.trim() ? values.notes.trim() : undefined,
-          image: values.image.trim() ? values.image.trim() : undefined,
+          notes: notes || undefined,
+          image: image || undefined,
           status: values.status,
         }
 
@@ -177,8 +184,8 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
         identity,
         categories: values.categories,
         inspirations,
-        notes: values.notes.trim() ? values.notes.trim() : undefined,
-        image: values.image.trim() ? values.image.trim() : undefined,
+        notes: notes || undefined,
+        image: image || undefined,
       }
 
       if (onSubmit) {
