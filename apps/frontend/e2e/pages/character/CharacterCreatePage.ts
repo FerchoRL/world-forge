@@ -1,6 +1,9 @@
 import { expect, type Locator, type Page } from '@playwright/test'
+import { CATEGORIES, type CategoryName } from '@world-forge/domain'
 
 import type { CharacterCreateData } from '../../utils/characterFactory'
+
+const CHARACTER_CATEGORY_NAMES = Object.keys(CATEGORIES) as CategoryName[]
 
 export class CharacterCreatePage {
   constructor(private readonly page: Page) {}
@@ -56,7 +59,12 @@ export class CharacterCreatePage {
     await expect(this.form).toBeVisible()
     await expect(this.nameInput).toBeVisible()
     await expect(this.identityInput).toBeVisible()
+    await this.expectCategoriesVisible()
     await expect(this.statusSelect).toBeVisible()
+    await expect(this.inspirationInput).toBeVisible()
+    await expect(this.addInspirationButton).toBeVisible()
+    await expect(this.notesInput).toBeVisible()
+    await expect(this.imageInput).toBeVisible()
     await expect(this.submitButton).toHaveText('Create Character')
   }
 
@@ -72,8 +80,18 @@ export class CharacterCreatePage {
     await this.identityInput.fill(identity)
   }
 
+  private categoryButton(category: CategoryName | string): Locator {
+    return this.page.getByTestId(`character-category-${category}`)
+  }
+
+  private async expectCategoriesVisible() {
+    for (const category of CHARACTER_CATEGORY_NAMES) {
+      await expect(this.categoryButton(category)).toBeVisible()
+    }
+  }
+
   async selectCategory(category: string) {
-    await this.page.getByTestId(`character-category-${category}`).click()
+    await this.categoryButton(category).click()
   }
 
   async addInspiration(inspiration: string) {

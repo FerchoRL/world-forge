@@ -15,4 +15,14 @@ export async function expectRequiredFieldValidation(locator: Locator) {
     .toMatchObject({
       valueMissing: true,
     })
+
+  await expect
+    .poll(async () => {
+      return locator.evaluate((element) => {
+        const formControl = element as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+
+        return formControl.validationMessage.trim().length
+      })
+    })
+    .toBeGreaterThan(0)
 }
