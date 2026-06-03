@@ -258,7 +258,7 @@ export function CharacterDetailPage() {
                         <div className="flex flex-col items-end gap-2">
                             {selectedCharacter.status !== 'ARCHIVED' && (
                                 <Link to={`/characters/${selectedCharacter.id}/edit`}>
-                                    <Button className="flex items-center gap-2" type="button">
+                                    <Button data-testid="character-detail-edit-button" className="flex items-center gap-2" type="button">
                                         <Pencil className="h-4 w-4" />
                                         Edit Character
                                     </Button>
@@ -267,6 +267,7 @@ export function CharacterDetailPage() {
 
                             {selectedCharacter.status === 'DRAFT' && (
                                 <Button
+                                    data-testid="character-detail-activate-button"
                                     variant="default"
                                     size="sm"
                                     className="mt-2"
@@ -279,6 +280,7 @@ export function CharacterDetailPage() {
 
                             {selectedCharacter.status === 'ACTIVE' && (
                                 <Button
+                                    data-testid="character-detail-archive-button"
                                     variant="destructive"
                                     size="sm"
                                     className="mt-2"
@@ -291,6 +293,7 @@ export function CharacterDetailPage() {
 
                             {selectedCharacter.status === 'ARCHIVED' && (
                                 <Button
+                                    data-testid="character-detail-reactivate-button"
                                     variant="outline"
                                     size="sm"
                                     className="mt-2"
@@ -303,6 +306,7 @@ export function CharacterDetailPage() {
 
                             {selectedCharacter.status === 'ARCHIVED' && (
                                 <Button
+                                    data-testid="character-detail-duplicate-button"
                                     variant="default"
                                     size="sm"
                                     className="mt-2"

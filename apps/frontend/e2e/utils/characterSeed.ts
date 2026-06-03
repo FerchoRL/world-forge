@@ -2,12 +2,27 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export interface CharacterSeedEntry {
-  id: string
   name: string
+  id?: string
+}
+
+interface CharacterSeedEntryWithId extends CharacterSeedEntry {
+  id: string
+}
+
+type CharacterSeedMap<T extends CharacterSeedEntry = CharacterSeedEntry> = Record<string, T>
+
+type CharacterCreateRegressionSeeds = Record<string, CharacterSeedMap> & {
+  duplicateActiveName: CharacterSeedMap<CharacterSeedEntryWithId>
+  duplicateDraftName: CharacterSeedMap<CharacterSeedEntryWithId>
+  reuseArchivedName: CharacterSeedMap<CharacterSeedEntry>
 }
 
 interface CharacterSeedFile {
-  characters: Record<string, CharacterSeedEntry>
+  characters: {
+    editCritical: CharacterSeedMap<CharacterSeedEntryWithId>
+    createRegression: CharacterCreateRegressionSeeds
+  }
 }
 
 const characterSeedPath = fileURLToPath(new URL('../test-data/character/characters.seed.json', import.meta.url))
@@ -17,5 +32,3 @@ function readCharacterSeedFile(): CharacterSeedFile {
 }
 
 export const characterSeeds = readCharacterSeedFile().characters
-
-// Return as { id: '', name: '' } for easy consumption in tests, but the seed file can be structured in a way that supports additional metadata if needed in the future.

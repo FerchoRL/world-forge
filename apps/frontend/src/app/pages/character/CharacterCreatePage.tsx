@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 
 import { CharacterForm } from '@/features/character/components/CharacterForm'
@@ -6,6 +6,8 @@ import { CharacterForm } from '@/features/character/components/CharacterForm'
 import { Button } from '@/components/ui/button'
 
 export function CharacterCreatePage() {
+  const navigate = useNavigate()
+
   return (
     <div data-testid="character-create-page" className="space-y-6 p-8">
       <div className="flex items-center gap-4">
@@ -22,7 +24,7 @@ export function CharacterCreatePage() {
         <p className="text-zinc-600">Define a new character and its conceptual core</p>
       </div>
 
-      <CharacterForm mode="create" />
+      <CharacterForm mode="create" onCancel={() => navigate('/characters')} />
     </div>
   )
 }

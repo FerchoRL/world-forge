@@ -52,6 +52,14 @@ export class CharacterCreatePage {
     return this.page.getByTestId('character-submit-button')
   }
 
+  private get cancelButton(): Locator {
+    return this.page.getByTestId('character-cancel-button')
+  }
+
+  private get validationError(): Locator {
+    return this.page.getByTestId('character-form-validation-error')
+  }
+
   async expectLoaded() {
     await expect(this.page).toHaveURL('/characters/new')
     await expect(this.root).toBeVisible()
@@ -65,6 +73,7 @@ export class CharacterCreatePage {
     await expect(this.addInspirationButton).toBeVisible()
     await expect(this.notesInput).toBeVisible()
     await expect(this.imageInput).toBeVisible()
+    await expect(this.cancelButton).toBeVisible()
     await expect(this.submitButton).toHaveText('Create Character')
   }
 
@@ -124,6 +133,20 @@ export class CharacterCreatePage {
 
   async submit() {
     await this.submitButton.click()
+  }
+
+  async expectValidationError(message: string) {
+    await expect(this.validationError).toBeVisible()
+    await expect(this.validationError).toHaveText(message)
+  }
+
+  async expectValidationErrorCleared() {
+    await expect(this.validationError).toHaveCount(0)
+  }
+
+  async cancel() {
+    await this.cancelButton.click()
+    await expect(this.page).toHaveURL('/characters')
   }
 
   async clickBack() {

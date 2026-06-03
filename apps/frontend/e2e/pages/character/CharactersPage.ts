@@ -61,6 +61,10 @@ export class CharactersPage {
     await expect(row).toContainText(name)
   }
 
+  async expectCharacterNotInList(name: string) {
+    await expect(this.rowByName(name)).toHaveCount(0)
+  }
+
   async expectLoadMoreVisible() {
     await expect(this.loadMoreButton).toBeVisible()
   }

@@ -84,6 +84,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
     field: K,
     value: CharacterFormValues[K]
   ) {
+    setValidationError(null)
     setValues((current) => ({
       ...current,
       [field]: value,
@@ -91,6 +92,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
   }
 
   function toggleCategory(category: CategoryName) {
+    setValidationError(null)
     setValues((current) => ({
       ...current,
       categories: current.categories.includes(category)
@@ -103,6 +105,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
     const trimmed = newInspiration.trim()
     if (!trimmed) return
 
+    setValidationError(null)
     setValues((current) => ({
       ...current,
       inspirations: [...current.inspirations, trimmed],
@@ -111,6 +114,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
   }
 
   function removeInspiration(indexToRemove: number) {
+    setValidationError(null)
     setValues((current) => ({
       ...current,
       inspirations: current.inspirations.filter((_, index) => index !== indexToRemove),
@@ -226,7 +230,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
 
       <form data-testid={`character-form-${mode}`} onSubmit={handleSubmit} className="space-y-6">
         {validationError && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div data-testid="character-form-validation-error" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {validationError}
           </div>
         )}
