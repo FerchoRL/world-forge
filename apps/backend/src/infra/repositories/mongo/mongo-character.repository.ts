@@ -264,7 +264,7 @@ export class MongoCharacterRepository implements CharacterRepository {
                 { _id: id },
                 { $set: { status } },
                 {
-                    new: true,
+                    returnDocument: 'after',
                     runValidators: true,
                     lean: true,
                 }

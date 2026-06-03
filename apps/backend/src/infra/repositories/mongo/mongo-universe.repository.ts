@@ -244,7 +244,7 @@ export class MongoUniverseRepository implements UniverseRepository {
                 { _id: id },
                 { $set: { status } },
                 {
-                    new: true,
+                    returnDocument: 'after',
                     runValidators: true,
                     lean: true,
                 }
