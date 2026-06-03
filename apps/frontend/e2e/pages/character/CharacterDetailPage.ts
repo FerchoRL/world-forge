@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test'
 
 export interface CharacterDetailData {
   name: string
-  status: 'DRAFT' | 'ACTIVE'
+  status: 'DRAFT' | 'ACTIVE' | 'ARCHIVED'
   identity: string
   category: string
   inspiration: string
@@ -50,15 +50,35 @@ export class CharacterDetailPage {
   }
 
   private get editLink(): Locator {
-    return this.page.getByRole('link', { name: 'Edit Character' })
+    return this.page.getByTestId('character-detail-edit-button')
   }
 
   private get activateButton(): Locator {
-    return this.page.getByRole('button', { name: 'Activate Character' })
+    return this.page.getByTestId('character-detail-activate-button')
   }
 
   private get archiveButton(): Locator {
-    return this.page.getByRole('button', { name: 'Archive Character' })
+    return this.page.getByTestId('character-detail-archive-button')
+  }
+
+  private get reactivateButton(): Locator {
+    return this.page.getByTestId('character-detail-reactivate-button')
+  }
+
+  private get duplicateButton(): Locator {
+    return this.page.getByTestId('character-detail-duplicate-button')
+  }
+
+  private get successModal(): Locator {
+    return this.page.getByTestId('success-modal')
+  }
+
+  private get successModalMessage(): Locator {
+    return this.page.getByTestId('success-modal-message')
+  }
+
+  private get successModalDismissButton(): Locator {
+    return this.page.getByTestId('success-modal-dismiss-button')
   }
 
   async expectLoaded() {
@@ -83,16 +103,41 @@ export class CharacterDetailPage {
     await expect(this.editLink).toBeVisible()
   }
 
+  async expectEditUnavailable() {
+    await expect(this.editLink).toHaveCount(0)
+  }
+
   async expectActionsForStatus(status: CharacterDetailData['status']) {
     if (status === 'DRAFT') {
       await expect(this.activateButton).toBeVisible()
       await expect(this.archiveButton).toHaveCount(0)
+      await expect(this.reactivateButton).toHaveCount(0)
+      await expect(this.duplicateButton).toHaveCount(0)
     }
 
     if (status === 'ACTIVE') {
       await expect(this.archiveButton).toBeVisible()
       await expect(this.activateButton).toHaveCount(0)
+      await expect(this.reactivateButton).toHaveCount(0)
+      await expect(this.duplicateButton).toHaveCount(0)
     }
+
+    if (status === 'ARCHIVED') {
+      await expect(this.archiveButton).toHaveCount(0)
+      await expect(this.activateButton).toHaveCount(0)
+      await expect(this.reactivateButton).toBeVisible()
+      await expect(this.duplicateButton).toBeVisible()
+    }
+  }
+
+  async archiveCharacter() {
+    await expect(this.archiveButton).toBeVisible()
+    await this.archiveButton.click()
+    await expect(this.successModal).toBeVisible()
+    await expect(this.successModalMessage).toHaveText('Character archived successfully!')
+    await this.successModalDismissButton.click()
+    await expect(this.successModal).toHaveCount(0)
+    await expect(this.status).toHaveText('ARCHIVED')
   }
 
   async clickBack() {

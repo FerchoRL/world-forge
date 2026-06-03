@@ -1,20 +1,48 @@
 {
   "characters": {
-    "ember": {
-      "id": "CHAR_01KR5EBPCPN4E54YPVHDZWTJWT",
-      "name": "E2E Character Ember"
+    "editCritical": {
+      "ember": {
+        "id": "CHAR_01KT5AXHQ88SAMJVTAVG3C58SF",
+        "name": "E2E Character Ember"
+      },
+      "nyra": {
+        "id": "CHAR_01KT5BZ1BFFF3R0KDWYDEYDQSF",
+        "name": "E2E Character Nyra"
+      },
+      "kael": {
+        "id": "CHAR_01KT5BZZSFWQ08BR3EARC115CQ",
+        "name": "E2E Character Kael"
+      },
+      "selene": {
+        "id": "CHAR_01KT5C0QS06SM76C28Y2RVFPPX",
+        "name": "E2E Character Selene"
+      }
     },
-    "nyra": {
-      "id": "CHAR_01KR5EC6PDYQX31Y2QTMWTNGTF",
-      "name": "E2E Character Nyra"
-    },
-    "kael": {
-      "id": "CHAR_01KR5EDMQV4PXCH7SWV7YVJC9F",
-      "name": "E2E Character Kael"
-    },
-    "selene": {
-      "id": "CHAR_01KR5EDZPX8774RXN3H1ERQJH5",
-      "name": "E2E Character Selene"
+    "createRegression": {
+      "duplicateActiveName": {
+        "huTaoJinxeada": {
+          "id": "CHAR_01KSTR2FQC7RGC3YTJH3DC8VCN",
+          "name": "E2E Duplicate Active - Hu Tao Jinxeada"
+        },
+        "raidenVow": {
+          "id": "CHAR_01KSTR0DEXX82QK6DSV4GWESYQ",
+          "name": "E2E Duplicate Active - Raiden Vow"
+        }
+      },
+      "duplicateDraftName": {
+        "kindredEcho": {
+          "id": "CHAR_01KT5CA68DC6E4WVQ7W3DKXBKX",
+          "name": "E2E Duplicate Draft - Kindred Echo"
+        }
+      },
+      "reuseArchivedName": {
+        "spiritBloom": {
+          "name": "E2E Archived Reuse - Spirit Bloom"
+        },
+        "zoeBrierzada": {
+          "name": "E2E Archived Reuse - Zoe Brierzada"
+        }
+      }
     }
   }
 }
