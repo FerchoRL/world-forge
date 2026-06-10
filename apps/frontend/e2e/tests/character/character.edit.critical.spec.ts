@@ -465,4 +465,5 @@ test.describe('Character edit critical', () => {
       inspirations: [createdCharacter.inspiration],
     })
   })
+
 })
