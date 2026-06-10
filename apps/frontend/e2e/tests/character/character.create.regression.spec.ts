@@ -72,6 +72,8 @@ test.describe('Character create regression', () => {
 
 			await characterDetailPage.expectLoaded()
 			await characterDetailPage.expectCharacter(characterToCreate)
+			await characterDetailPage.expectCategories([characterToCreate.category])
+			await characterDetailPage.expectInspirations([characterToCreate.inspiration])
 			await characterDetailPage.expectActionsForStatus('ACTIVE')
 
 			await characterDetailPage.archiveCharacter()
@@ -128,6 +130,8 @@ test.describe('Character create regression', () => {
 
 			await characterDetailPage.expectLoaded()
 			await characterDetailPage.expectCharacter(characterToCreate)
+			await characterDetailPage.expectCategories([characterToCreate.category])
+			await characterDetailPage.expectInspirations([characterToCreate.inspiration])
 			await characterDetailPage.expectActionsForStatus('ACTIVE')
 		})
 	})
