@@ -81,6 +81,13 @@ export class CharactersPage {
     await this.loadMoreButton.click()
   }
 
+  async clickViewForCharacter(name: string) {
+    await this.expectCharacterInList(name)
+
+    const row = this.rowByName(name)
+    await row.getByRole('button', { name: 'View' }).click()
+  }
+
   async clickEditForCharacter(name: string) {
     await this.expectCharacterInList(name)
 

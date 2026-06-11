@@ -8,7 +8,7 @@ test.describe('Character create validation', () => {
 		await gotoCharactersPage(page)
 	})
 
-	test('CHAR-CREATE-VALID-01 — Validate create character form contract', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-01 — Validate create character form contract', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -16,7 +16,7 @@ test.describe('Character create validation', () => {
 		await characterCreatePage.expectDefaultStatus()
 	})
 
-	test('CHAR-CREATE-CRIT-03 — Name is required', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-02 — Name is required', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -28,7 +28,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-04 — Name cannot contain only spaces', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-03 — Name cannot contain only spaces', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -42,7 +42,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-05 — Identity is required', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-04 — Identity is required', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -55,7 +55,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-06 — Identity cannot contain only spaces', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-05 — Identity cannot contain only spaces', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -70,7 +70,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-07 — Categories are required', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-06 — Categories are required', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -84,7 +84,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-08 — Inspirations are required', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-07 — Inspirations are required', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -98,7 +98,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-09 — Inspiration cannot be empty', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-08 — Inspiration cannot be empty', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -117,7 +117,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-10 — Notes is optional', async ({ page, charactersPage, characterCreatePage, characterDetailPage }) => {
+	test('CHAR-CREATE-VAL-09 — Notes is optional', async ({ page, charactersPage, characterCreatePage, characterDetailPage }) => {
 		const createdCharacter = buildCharacter({ notes: '' })
 
 		await charactersPage.expectLoaded()
@@ -138,7 +138,7 @@ test.describe('Character create validation', () => {
 		await expect(page.getByTestId('character-detail-notes')).toHaveText('—')
 	})
 
-	test('CHAR-CREATE-CRIT-11 — Notes cannot contain only spaces', async ({ page, charactersPage, characterCreatePage }) => {
+	test('CHAR-CREATE-VAL-10 — Notes cannot contain only spaces', async ({ page, charactersPage, characterCreatePage }) => {
 		await charactersPage.expectLoaded()
 		await charactersPage.clickNew()
 
@@ -154,7 +154,7 @@ test.describe('Character create validation', () => {
 		await expect(page).toHaveURL('/characters/new')
 	})
 
-	test('CHAR-CREATE-CRIT-12 — Image is optional', async ({ page, charactersPage, characterCreatePage, characterDetailPage }) => {
+	test('CHAR-CREATE-VAL-11 — Image is optional', async ({ page, charactersPage, characterCreatePage, characterDetailPage }) => {
 		const createdCharacter = buildCharacter({ image: '' })
 
 		await charactersPage.expectLoaded()

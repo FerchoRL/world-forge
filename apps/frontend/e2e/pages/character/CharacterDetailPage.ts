@@ -4,8 +4,6 @@ export interface CharacterDetailData {
   name: string
   status: 'DRAFT' | 'ACTIVE' | 'ARCHIVED'
   identity: string
-  category: string
-  inspiration: string
   notes: string
   image: string
 }
@@ -93,14 +91,33 @@ export class CharacterDetailPage {
     await expect(this.name).toHaveText(character.name)
     await expect(this.status).toHaveText(character.status)
     await expect(this.identity).toHaveText(character.identity)
-    await expect(this.categories).toContainText(character.category)
-    await expect(this.inspirations).toContainText(character.inspiration)
     await expect(this.notes).toHaveText(character.notes)
     await expect(this.image).toHaveText(character.image)
   }
 
+  async expectCategories(categories: string[]) {
+    await expect(this.categories).toBeVisible()
+
+    for (const category of categories) {
+      await expect(this.categories).toContainText(category)
+    }
+  }
+
+  async expectInspirations(inspirations: string[]) {
+    await expect(this.inspirations).toBeVisible()
+
+    for (const inspiration of inspirations) {
+      await expect(this.inspirations).toContainText(inspiration)
+    }
+  }
+
   async expectEditAvailable() {
     await expect(this.editLink).toBeVisible()
+  }
+
+  async clickEdit() {
+    await expect(this.editLink).toBeVisible()
+    await this.editLink.click()
   }
 
   async expectEditUnavailable() {

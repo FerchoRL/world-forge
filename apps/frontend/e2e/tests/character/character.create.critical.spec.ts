@@ -34,6 +34,8 @@ test.describe('Character create critical', () => {
 
       await characterDetailPage.expectLoaded()
       await characterDetailPage.expectCharacter(createdCharacter)
+      await characterDetailPage.expectCategories([createdCharacter.category])
+      await characterDetailPage.expectInspirations([createdCharacter.inspiration])
       await characterDetailPage.expectEditAvailable()
       await characterDetailPage.expectActionsForStatus(createdCharacter.status)
 
@@ -41,6 +43,8 @@ test.describe('Character create critical', () => {
 
       await characterDetailPage.expectLoaded()
       await characterDetailPage.expectCharacter(createdCharacter)
+      await characterDetailPage.expectCategories([createdCharacter.category])
+      await characterDetailPage.expectInspirations([createdCharacter.inspiration])
       await characterDetailPage.expectEditAvailable()
       await characterDetailPage.expectActionsForStatus(createdCharacter.status)
 
