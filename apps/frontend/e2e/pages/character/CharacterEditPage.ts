@@ -174,6 +174,11 @@ export class CharacterEditPage {
     await this.submitButton.click()
   }
 
+  async cancel() {
+    await this.cancelButton.click()
+    await expect(this.page).toHaveURL(/\/characters\/[^/]+$/)
+  }
+
   async clickBack() {
     await this.backButton.click()
     await expect(this.page).toHaveURL(/\/characters\/[^/]+$/)

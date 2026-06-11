@@ -35,6 +35,15 @@ interface CharacterFormValues {
   status: 'DRAFT' | 'ACTIVE'
 }
 
+interface NormalizedEditValues {
+  name: string
+  identity: string
+  categories: CategoryName[]
+  inspirations: string[]
+  notes?: string
+  image?: string
+}
+
 function getInitialValues(
   mode: CharacterFormProps['mode'],
   character?: CharacterListItem
@@ -62,6 +71,19 @@ function getInitialValues(
   }
 }
 
+function normalizeEditValues(values: CharacterFormValues): NormalizedEditValues {
+  return {
+    name: values.name.trim(),
+    identity: values.identity.trim(),
+    categories: [...values.categories].sort(),
+    inspirations: values.inspirations
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0),
+    notes: values.notes.trim() || undefined,
+    image: values.image.trim() || undefined,
+  }
+}
+
 export function CharacterForm({ mode, character, onSubmit, onCancel }: CharacterFormProps) {
   const navigate = useNavigate()
 
@@ -79,6 +101,16 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
   useEffect(() => {
     setValues(initialValues)
   }, [initialValues])
+
+  const hasEditChanges = useMemo(() => {
+    if (mode !== 'edit') {
+      return true
+    }
+
+    return JSON.stringify(normalizeEditValues(values)) !== JSON.stringify(normalizeEditValues(initialValues))
+  }, [initialValues, mode, values])
+
+  const submitDisabled = submitting || (mode === 'edit' && !hasEditChanges)
 
   function setField<K extends keyof CharacterFormValues>(
     field: K,
@@ -156,6 +188,10 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
 
     if (values.notes.length > 0 && notes.length === 0) {
       setValidationError('Notes cannot be empty')
+      return
+    }
+
+    if (mode === 'edit' && !hasEditChanges) {
       return
     }
 
@@ -409,7 +445,7 @@ export function CharacterForm({ mode, character, onSubmit, onCancel }: Character
               Cancel
             </Button>
           )}
-          <Button data-testid="character-submit-button" type="submit" disabled={submitting}>
+          <Button data-testid="character-submit-button" type="submit" disabled={submitDisabled}>
             {submitting ? 'Saving...' : mode === 'create' ? 'Create Character' : 'Save Changes'}
           </Button>
         </div>
