@@ -97,7 +97,7 @@ test.describe('Character create regression', () => {
 			await characterCreatePage.cancel()
 
 			await charactersPage.expectLoaded()
-			await charactersPage.searchByName(characterToCancel.name)
+			await charactersPage.searchCharacters(characterToCancel.name)
 			await charactersPage.expectCharacterNotInList(characterToCancel.name)
 		})
 

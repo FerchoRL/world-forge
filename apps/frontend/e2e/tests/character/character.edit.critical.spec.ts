@@ -82,7 +82,7 @@ test.describe('Character edit critical', () => {
     await charactersPage.expectLoaded()
 
     // Search by name and wait on rendered UI state instead of inspecting network responses.
-    await charactersPage.searchByName(seedCharacter.name)
+    await charactersPage.searchCharacters(seedCharacter.name)
     await charactersPage.clickEditForCharacter(seedCharacter.name)
 
     // Validate route shape and seeded id, then confirm the edit shell is fully rendered.
@@ -110,7 +110,7 @@ test.describe('Character edit critical', () => {
     await gotoCharactersPage(page)
     await charactersPage.expectLoaded()
 
-    await charactersPage.searchByName(seedCharacter.name)
+    await charactersPage.searchCharacters(seedCharacter.name)
     await charactersPage.clickViewForCharacter(seedCharacter.name)
 
     await expect(page).toHaveURL(
