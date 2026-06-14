@@ -151,11 +151,11 @@ export function CharactersListPage() {
 
             {characters.map((character: CharacterListItem) => (
               <TableRow key={character.id} data-testid={`character-row-${character.id}`}>
-                <TableCell className="w-40 truncate">
+                <TableCell data-testid="character-row-name" className="w-40 truncate">
                   {character.name}
                 </TableCell>
 
-                <TableCell className="w-30">
+                <TableCell data-testid="character-row-status" className="w-30">
                   <Badge
                     variant="secondary"
                     className={getCharacterStatusClass(character.status)}
@@ -164,7 +164,7 @@ export function CharactersListPage() {
                   </Badge>
                 </TableCell>
 
-                <TableCell className="w-50">
+                <TableCell data-testid="character-row-categories" className="w-50">
                   <div
                     className="truncate"
                     title={character.categories.join(', ')}
@@ -173,13 +173,13 @@ export function CharactersListPage() {
                   </div>
                 </TableCell>
 
-                <TableCell className="w-65">
+                <TableCell data-testid="character-row-identity" className="w-65">
                   <div className="truncate" title={character.identity}>
                     {character.identity}
                   </div>
                 </TableCell>
 
-                <TableCell className="w-65">
+                <TableCell data-testid="character-row-inspirations" className="w-65">
                   <div
                     className="truncate"
                     title={character.inspirations.join(', ')}
@@ -188,7 +188,7 @@ export function CharactersListPage() {
                   </div>
                 </TableCell>
 
-                <TableCell className="w-40">
+                <TableCell data-testid="character-row-actions" className="w-40">
                   <div className="flex items-center justify-end gap-2 whitespace-nowrap">
                     <Button
                       data-testid={`character-view-button-${character.id}`}
@@ -224,6 +224,7 @@ export function CharactersListPage() {
             {!charactersLoading && characters.length === 0 && (
               <TableRow>
                 <TableCell
+                  data-testid="characters-empty-state"
                   colSpan={6}
                   className="text-center text-zinc-500 py-8"
                 >

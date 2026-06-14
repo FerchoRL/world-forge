@@ -51,7 +51,7 @@ test.describe('Character create critical', () => {
       await characterDetailPage.clickBack()
 
       await charactersPage.expectLoaded()
-      await charactersPage.searchByName(createdCharacter.name)
+      await charactersPage.searchCharacters(createdCharacter.name)
       await charactersPage.expectCharacterInList(createdCharacter.name)
     })
   })

@@ -125,7 +125,7 @@ test.describe('Character edit regression', () => {
 		characterEditPage,
 	}) => {
 		await charactersPage.expectLoaded()
-		await charactersPage.searchByName(cancelEditSeed.name)
+		await charactersPage.searchCharacters(cancelEditSeed.name)
 		await charactersPage.clickViewForCharacter(cancelEditSeed.name)
 
 		await characterDetailPage.expectLoaded()
@@ -173,7 +173,7 @@ test.describe('Character edit regression', () => {
 		characterEditPage,
 	}) => {
 		await charactersPage.expectLoaded()
-		await charactersPage.searchByName(cancelEditSeed.name)
+		await charactersPage.searchCharacters(cancelEditSeed.name)
 		await charactersPage.clickViewForCharacter(cancelEditSeed.name)
 
 		await characterDetailPage.expectLoaded()
