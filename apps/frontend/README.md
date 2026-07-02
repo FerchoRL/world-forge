@@ -1,18 +1,28 @@
-# World-Forge Frontend
+# Frontend
 
-Frontend UI del proyecto **World-Forge**.
+The frontend is the presentation layer of **World Forge**.
 
-Este frontend:
+It provides a modern React application for managing characters, universes, and other domain entities while keeping business rules centralized in the shared `domain` package.
 
-- Consume la API HTTP del backend
-- Renderiza la UI principal con React + Vite
-- Usa Zustand para estado de cliente
-- Usa Tailwind CSS y componentes UI internos
-- Incluye automatización E2E con Playwright
+The application communicates with the backend through a REST API and was designed with maintainability, scalability, and automated testing as primary goals.
 
 ---
 
-## Stack
+## Responsibilities
+
+This frontend is responsible for:
+
+- Consuming the backend REST API.
+- Rendering the main user interface.
+- Managing client-side state with Zustand.
+- Providing reusable UI components.
+- Supporting end-to-end automation with Playwright.
+
+Business rules remain outside this application and are shared through the `domain` package.
+
+---
+
+## Technology Stack
 
 - Node.js
 - React 19
@@ -21,36 +31,36 @@ Este frontend:
 - React Router DOM
 - Zustand
 - Tailwind CSS 4
-- Radix Slot
+- Radix UI
 - Lucide React
 - ESLint
 - Playwright
 
 ---
 
-## Estructura actual
+## Project Structure
 
 ```text
 apps/frontend
 ├─ e2e/
-│  ├─ data/         # Datos auxiliares para pruebas E2E
-│  ├─ fixtures/     # Fixtures reutilizables
-│  ├─ pages/        # Page Objects / helpers de UI
-│  ├─ tests/        # Specs de Playwright
-│  └─ utils/        # Utilidades de automatización
-├─ public/          # Assets públicos servidos por Vite
+│  ├─ data/         # Test data used by E2E suites
+│  ├─ fixtures/     # Shared Playwright fixtures
+│  ├─ pages/        # Page Objects
+│  ├─ tests/        # Playwright test suites
+│  └─ utils/        # Testing utilities
+├─ public/          # Static assets served by Vite
 ├─ src/
-│  ├─ app/          # Router, layout, pages, services y wiring principal
-│  │  └─ api/       # Cliente HTTP base
-│  ├─ components/   # Componentes UI reutilizables
-│  ├─ features/     # Estado, tipos y lógica por feature
-│  ├─ shared/       # Config compartida e infraestructura liviana
-│  ├─ styles/       # Estilos globales, tema y fuentes
-│  ├─ main.tsx      # Entrada principal
-│  └─ index.css     # Hoja global inicial
-├─ .env             # Fallback general de Vite
-├─ .env.development # Front apuntando a backend dev
-├─ .env.test        # Front apuntando a backend test
+│  ├─ app/          # Router, layouts, services and application wiring
+│  │  └─ api/       # Shared HTTP client
+│  ├─ components/   # Reusable UI components
+│  ├─ features/     # Feature-specific state and logic
+│  ├─ shared/       # Shared configuration and lightweight infrastructure
+│  ├─ styles/       # Global styles, fonts and theme
+│  ├─ main.tsx
+│  └─ index.css
+├─ .env
+├─ .env.development
+├─ .env.test
 ├─ playwright.config.ts
 ├─ vite.config.ts
 └─ package.json
@@ -58,14 +68,16 @@ apps/frontend
 
 ---
 
-## Entornos
+## Environment Configuration
 
-Este frontend usa **modes de Vite** para seleccionar a qué backend conectarse.
+The frontend uses **Vite Modes** to switch between backend environments.
 
-- `development` → lee `.env.development`
-- `test` → lee `.env.test`
+| Mode | Environment File |
+|------|------------------|
+| Development | `.env.development` |
+| Test | `.env.test` |
 
-Archivos requeridos localmente:
+Required environment variables:
 
 ```env
 # .env.development
@@ -77,191 +89,187 @@ VITE_API_BASE_URL=http://localhost:3001
 VITE_API_BASE_URL=http://localhost:3002
 ```
 
-Notas:
+### Notes
 
-- Estos archivos no están versionados actualmente en el repo; debes crearlos en `apps/frontend`
-- `npm run dev` usa el modo por defecto de Vite y termina conectando al backend de desarrollo
-- `npm run dev:test` usa el modo `test` y conecta al backend de pruebas
-- El valor efectivo lo consume `src/shared/config/env.ts`
-- Si `VITE_API_BASE_URL` no existe, la app falla al arrancar con un error explícito
+- Environment files are not committed and must be created locally.
+- `npm run dev` connects to the development backend.
+- `npm run dev:test` connects to the testing backend.
+- Configuration is loaded through `src/shared/config/env.ts`.
+- The application intentionally fails during startup if `VITE_API_BASE_URL` is missing.
 
 ---
 
-## Inicialización desde cero
+## Getting Started
 
-Si clonas el proyecto por primera vez, este frontend no usa workspaces automáticos ni scripts globales desde la raíz. La instalación se hace por paquete.
-
-### 1. Instalar dependencias del frontend
+Install frontend dependencies:
 
 ```bash
 cd apps/frontend
 npm install
 ```
 
-### 2. Instalar dependencias del backend
+Install backend dependencies:
 
 ```bash
 cd ../backend
 npm install
 ```
 
-### 3. Instalar navegadores de Playwright
-
-Desde `apps/frontend`:
+Install Playwright browsers:
 
 ```bash
 npx playwright install
 ```
 
-Si sólo quieres recuperar Chromium para la suite actual del proyecto:
+Or install only the browser required by this project:
 
 ```bash
 npm run e2e:install
 ```
 
-### 4. Verificar entornos
-
-Antes de correr UI o E2E, confirma que existan estos archivos:
+Before starting the application, verify that the following files exist:
 
 - `.env.development`
 - `.env.test`
 - `apps/backend/.env`
 - `apps/backend/.env.test`
 
-El flujo típico de trabajo local es:
+Typical local workflow:
 
-1. Levantar backend `dev` o `dev:test`
-2. Levantar frontend `dev` o `dev:test`
-3. Correr Playwright contra los servicios ya levantados
+1. Start the backend.
+2. Start the frontend.
+3. Run the Playwright suite.
 
 ---
 
-## Cómo arrancar el frontend
+## Running the Frontend
 
-### Modo desarrollo
+Development mode:
 
 ```bash
 cd apps/frontend
 npm run dev
 ```
 
-Servidor:
-
-<http://localhost:5173>
-
-Este modo usa `VITE_API_BASE_URL=http://localhost:3001`.
-
-### Modo pruebas
+Testing mode:
 
 ```bash
 cd apps/frontend
 npm run dev:test
 ```
 
-Servidor:
+The application is available at:
 
-<http://localhost:5173>
-
-Este modo usa `VITE_API_BASE_URL=http://localhost:3002`.
+```bash
+http://localhost:5173
+```
 
 ---
 
-## Automatización UI con Playwright
+## End-to-End Testing
 
-La automatización E2E ya está configurada en este frontend.
+UI automation is implemented using **Playwright**.
 
-Configuración actual:
+Current configuration:
 
-- `playwright.config.ts` usa `baseURL = http://localhost:5173`
-- Playwright **no levanta** frontend ni backend automáticamente
-- Los servicios deben estar corriendo antes de ejecutar los tests
-- La suite versionada actual está en `e2e/tests/smoke`
+- `playwright.config.ts` uses `http://localhost:5173` as the base URL.
+- Playwright does not automatically start the frontend or backend.
+- Both services must be running before executing the suite.
+- The current versioned suite lives under `e2e/tests/smoke`.
 
-Para ejecutar los tests contra el ambiente de pruebas, normalmente se usa este flujo:
+Recommended workflow:
 
-### 1. Levantar backend de pruebas
+### 1. Start the testing backend
 
 ```bash
 cd apps/backend
 npm run dev:test
 ```
 
-Backend esperado:
-
-<http://localhost:3002>
-
-### 2. Levantar frontend en modo test
+### 2. Start the frontend in test mode
 
 ```bash
 cd apps/frontend
 npm run dev:test
 ```
 
-Frontend esperado:
-
-<http://localhost:5173>
-
-### 3. Ejecutar Playwright
+### 3. Execute Playwright
 
 ```bash
-cd apps/frontend
 npm run e2e
 ```
 
-Si prefieres modo interactivo:
+Interactive mode:
 
 ```bash
 npm run e2e:ui
 ```
 
-Notas importantes:
+### Common Issues
 
-- Si aparece `browserType.launch: Executable doesn't exist`, ejecuta `npm run e2e:install`
-- Si `5173` no está levantado, Playwright fallará con `ERR_CONNECTION_REFUSED`
-- Si el frontend fue levantado con `npm run dev` en lugar de `npm run dev:test`, la UI consumirá `http://localhost:3001`
-- Si el backend no está levantado en `3002`, la UI cargará pero las requests del ambiente de test fallarán
+If you receive:
 
----
+```text
+browserType.launch: Executable doesn't exist
+```
 
-## Scripts disponibles
+Run:
 
-Desde `apps/frontend/package.json`:
+```bash
+npm run e2e:install
+```
 
-- `npm run dev`: levanta Vite en modo desarrollo
-- `npm run dev:test`: levanta Vite en modo test
-- `npm run build`: genera build de producción del frontend
-- `npm run build:test`: genera build usando variables del modo test
-- `npm run preview`: sirve localmente el build generado en modo normal
-- `npm run preview:test`: sirve localmente el build generado con modo test
-- `npm run lint`: ejecuta ESLint sobre el frontend
-- `npm run e2e:install`: instala el navegador Chromium usado por Playwright
-- `npm run e2e`: corre toda la suite de Playwright
-- `npm run e2e:ui`: abre Playwright UI mode
-- `npm run e2e:headed`: corre Playwright con navegador visible
-- `npm run e2e:debug`: corre Playwright en modo debug
-- `npm run e2e:smoke`: corre únicamente los smoke tests
+If you receive:
+
+```text
+ERR_CONNECTION_REFUSED
+```
+
+Verify that both frontend and backend are running.
+
+If the frontend was started with `npm run dev` instead of `npm run dev:test`, it will connect to the development backend (`localhost:3001`).
 
 ---
 
-## Convenciones útiles
+## Available Scripts
 
-- La navegación principal vive en `src/app/router.tsx`
-- La configuración de entorno vive en `src/shared/config/env.ts`
-- El cliente HTTP base vive en `src/app/api/httpClient.ts`
-- Los servicios de dominio UI consumen endpoints desde `src/app/services/`
-- El estado de features se concentra en `src/features/`
-- Los tests E2E viven en `e2e/tests/`
+| Script | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite in development mode. |
+| `npm run dev:test` | Start Vite using the test environment. |
+| `npm run build` | Build the production bundle. |
+| `npm run build:test` | Build using test environment variables. |
+| `npm run preview` | Preview the production build. |
+| `npm run preview:test` | Preview the testing build. |
+| `npm run lint` | Run ESLint. |
+| `npm run e2e:install` | Install Playwright browser binaries. |
+| `npm run e2e` | Execute all Playwright tests. |
+| `npm run e2e:ui` | Open Playwright UI Mode. |
+| `npm run e2e:headed` | Execute tests with a visible browser. |
+| `npm run e2e:debug` | Execute tests in debug mode. |
+| `npm run e2e:smoke` | Execute the smoke suite only. |
 
 ---
 
-## Checklist rápido de arranque local
+## Project Conventions
 
-Para alguien que llega por primera vez al proyecto:
+- Main routing is located in `src/app/router.tsx`.
+- Environment configuration lives in `src/shared/config/env.ts`.
+- The shared HTTP client is located in `src/app/api/httpClient.ts`.
+- API services are implemented under `src/app/services/`.
+- Feature state is organized inside `src/features/`.
+- End-to-end tests live under `e2e/tests/`.
 
-1. Instalar dependencias en `apps/backend`
-2. Instalar dependencias en `apps/frontend`
-3. Ejecutar `npx playwright install` en `apps/frontend`
-4. Levantar backend con `npm run dev:test` si quieres usar la base de pruebas
-5. Levantar frontend con `npm run dev:test` para apuntar al backend de pruebas
-6. Abrir <http://localhost:5173>
-7. Ejecutar `npm run e2e` o `npm run e2e:ui`
+---
+
+## Local Setup Checklist
+
+When cloning the project for the first time:
+
+1. Install backend dependencies.
+2. Install frontend dependencies.
+3. Install Playwright browsers.
+4. Start the backend.
+5. Start the frontend.
+6. Open `http://localhost:5173`.
+7. Execute the Playwright test suite.

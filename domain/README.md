@@ -1,72 +1,68 @@
-# 🧠 Domain
+# Domain
 
-El `domain` contiene el **modelo central del sistema**.
-Aquí se define qué existe y cómo se relaciona, sin depender
-de frameworks ni infraestructura.
+The `domain` package contains the core business model of World Forge.
 
----
+It defines the language, concepts, and contracts shared across the application while remaining completely independent from frameworks, infrastructure, and external services.
 
-## 🎯 Propósito
-
-- Definir entidades narrativas (Character, Story, Arc, etc.)
-- Definir relaciones entre conceptos
-- Definir vocabularios compartidos (types)
-- Definir contratos que la infraestructura debe cumplir
-
-El domain representa **el lenguaje del sistema** y es la base sobre la cual
-se construyen backend, frontend y persistencia.
+The package follows a domain-first approach, allowing the business model to evolve independently from the backend, frontend, or persistence layer.
 
 ---
 
-## 🧱 Qué contiene
+## Purpose
 
-- `models/`  
-  Entidades y estructuras principales del sistema.
+The domain package is responsible for:
 
-- `types/`  
-  Tipos compartidos, uniones, vocabularios y utilidades de tipado  
-  usados por múltiples modelos.
+- Defining the core entities of the application.
+- Modeling relationships between business concepts.
+- Providing shared types and value objects.
+- Declaring contracts that infrastructure must implement.
 
-- `contracts/`  
-  Contratos (interfaces) que definen **cómo se accede o persiste el dominio**,  
-  sin conocer implementaciones concretas  
-  (repositorios, gateways, etc.).
+The domain acts as the single source of truth for the entire application.
 
 ---
 
-## 🚫 Qué NO contiene
+## Package Structure
+
+| Directory | Responsibility |
+| --------- | --------------- |
+| `models/` | Core domain entities and business models. |
+| `types/` | Shared types, unions, enums, and reusable definitions. |
+| `contracts/` | Interfaces that define how the domain communicates with infrastructure without depending on concrete implementations. |
+
+---
+
+## Design Principles
+
+The domain layer intentionally avoids dependencies on infrastructure or presentation technologies.
+
+Examples of what does **not** belong in this package include:
 
 - Express
-- Mongo / Mongoose
 - React
-- Fetch
-- Validaciones de input
-- Lógica de UI
-- Lógica de base de datos
-- Estado global
+- MongoDB / Mongoose
+- HTTP clients
+- UI logic
+- Database implementations
+- Global application state
 - Side effects
+
+Keeping these concerns outside the domain helps maintain a clear separation of responsibilities and improves long-term maintainability.
 
 ---
 
-## 🔗 Cómo se usa
+## Usage
 
-El domain es **importado directamente** por:
+The package is consumed by multiple applications within the monorepo, including:
 
 - `apps/backend`
 - `apps/frontend`
 
-No se compila de forma independiente.
-Es compilado junto con la app que lo consume.
+The domain is not intended to run as a standalone application. Instead, it is compiled together with the application that imports it.
 
 ---
 
-## 🧠 Regla de oro
+## Guiding Principle
 
-Si algo requiere:
+Whenever a piece of code depends on infrastructure concerns such as HTTP, databases, user interfaces, or application state, it should remain outside the domain layer.
 
-- HTTP
-- base de datos
-- estado global
-- UI
-
-👉 **NO pertenece al domain.**
+The domain should contain only business concepts and business rules.

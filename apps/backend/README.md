@@ -1,17 +1,28 @@
-# World-Forge Backend
+# Backend
 
-Backend API del proyecto **World-Forge**.
+The backend is the REST API of **World Forge**.
 
-Este backend:
+It exposes the application services through Express while keeping business rules centralized in the shared `domain` package.
 
-- Consume el paquete interno `@world-forge/domain`
-- Expone endpoints HTTP con Express
-- Implementa persistencia real con MongoDB Atlas
-- Mantiene arquitectura limpia: `domain` define contratos, `infra` implementa
+The backend follows a layered architecture where the domain defines the business model and infrastructure provides concrete implementations such as MongoDB persistence.
 
 ---
 
-## Stack
+## Responsibilities
+
+The backend is responsible for:
+
+- Exposing REST endpoints.
+- Orchestrating application services.
+- Persisting domain entities.
+- Managing infrastructure concerns.
+- Consuming the shared `domain` package.
+
+Business rules remain outside the infrastructure layer and are shared across the entire application.
+
+---
+
+## Technology Stack
 
 - Node.js
 - Express
@@ -20,78 +31,131 @@ Este backend:
 - dotenv
 - cors
 - mongoose
+- MongoDB Atlas
 
 ---
 
-## Cómo arrancar el backend
+## Architecture
+
+The backend follows a layered architecture.
+
+```text
+HTTP Request
+      │
+Controllers
+      │
+Application Services
+      │
+Shared Domain
+      │
+Repository Contracts
+      │
+MongoDB Infrastructure
+```
+
+Responsibilities are clearly separated:
+
+- **Domain** defines the business model.
+- **Application** coordinates use cases.
+- **Infrastructure** implements persistence.
+- **Controllers** expose HTTP endpoints.
+
+---
+
+## Project Structure
+
+```text
+apps/backend/src
+├─ application/
+│  ├─ dtos/
+│  ├─ errors/
+│  ├─ ids/
+│  ├─ mappers/
+│  ├─ services/
+│  └─ validators/
+├─ controllers/
+├─ infra/
+│  ├─ db/
+│  ├─ mappers/
+│  ├─ repositories/
+│  └─ schemas/
+├─ middlewares/
+├─ routes/
+├─ app.ts
+└─ server.ts
+```
+
+---
+
+## Running the Backend
+
+Install dependencies:
 
 ```bash
 cd apps/backend
 npm install
-npm run start
 ```
 
-Servidor:
-<http://localhost:3001>
-
-Salida esperada:
-
-- `Using DNS servers: 8.8.8.8, 1.1.1.1` (si aplica el fallback DNS)
-- `Mongo connected. Database: worldforge | Host: ...`
-- `Server running in development mode`
-- `http://localhost:3001`
-
-### Scripts disponibles
+Start the application:
 
 ```bash
 npm run start
+```
+
+Development mode:
+
+```bash
 npm run dev
-npm run start:test
+```
+
+Testing environment:
+
+```bash
 npm run dev:test
 ```
 
-- `start`: arranca el servidor usando `.env`
-- `dev`: arranca el servidor usando `.env` en modo watch
-- `start:test`: arranca el servidor usando `.env.test`
-- `dev:test`: arranca el servidor usando `.env.test` en modo watch
+Default server:
 
-### Variables de entorno
+```text
+http://localhost:3001
+```
 
-Archivo `.env`:
+---
+
+## Environment Configuration
+
+Development:
 
 ```env
 PORT=3001
 DNS_SERVERS=8.8.8.8,1.1.1.1
-MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_HOST>/worldforge
-MONGO_SERVER_SELECTION_TIMEOUT_MS=5000
-MONGO_CONNECT_TIMEOUT_MS=5000
-MONGO_SOCKET_TIMEOUT_MS=10000
+MONGO_URI=<your_connection_string>
 ```
 
-Archivo `.env.test`:
+Testing:
 
 ```env
 PORT=3002
 DNS_SERVERS=8.8.8.8,1.1.1.1
-MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_HOST>/worldforge_test
-MONGO_SERVER_SELECTION_TIMEOUT_MS=5000
-MONGO_CONNECT_TIMEOUT_MS=5000
-MONGO_SOCKET_TIMEOUT_MS=10000
+MONGO_URI=<your_connection_string>
 ```
 
-`DNS_SERVERS` se usa como fallback local cuando Node no logra resolver el registro SRV de MongoDB Atlas con el DNS del sistema.
+### Notes
 
-Los timeouts de Mongo son opcionales. Si no se definen, el backend usa estos defaults:
+- Environment variables are loaded from `.env` or `.env.test`.
+- `DNS_SERVERS` provides a fallback when local DNS resolution fails with MongoDB Atlas.
+- MongoDB timeout values are optional.
+- The backend intentionally fails to start if the database connection cannot be established.
 
-- `MONGO_SERVER_SELECTION_TIMEOUT_MS=5000`
-- `MONGO_CONNECT_TIMEOUT_MS=5000`
-- `MONGO_SOCKET_TIMEOUT_MS=10000`
+---
 
 ## Health Check
 
-`GET /health`
+```text
+GET /health
+```
 
-Response
+Response:
 
 ```json
 {
@@ -100,150 +164,75 @@ Response
 }
 ```
 
-## Domain
+---
 
-El backend consume `@world-forge/domain` como librería interna.
+## Domain Integration
 
-- No modifica modelos del dominio
-- No redefine entidades
-- No contiene lógica de negocio de persistencia
-- `domain` define contratos, interfaces y tipos
-- La lógica de aplicación vive en `application/services`
+The backend consumes the shared `@world-forge/domain` package.
 
-## Estructura actual
+The domain layer:
 
-```text
-apps/backend/src
-├─ application/
-│  ├─ dtos/
-│  │  ├─ character/
-│  │  └─ universe/
-│  ├─ errors/
-│  ├─ ids/
-│  ├─ mappers/
-│  ├─ services/
-│  └─ validators/
-├─ controllers/
-│  ├─ character.controller.ts
-│  └─ universe.controller.ts
-├─ infra/
-│  ├─ db/
-│  │  ├─ mongo.bootstrap.ts
-│  │  └─ mongo.connection.ts
-│  ├─ mappers/
-│  │  ├─ character.mongo-mapper.ts
-│  │  └─ universe.mongo-mapper.ts
-│  ├─ repositories/
-│  │  └─ mongo/
-│  │     ├─ mongo-character.repository.ts
-│  │     └─ mongo-universe.repository.ts
-│  └─ schemas/
-│     ├─ character.schema.ts
-│     └─ universe.schema.ts
-├─ middlewares/
-│  └─ error-handler.middleware.ts
-├─ routes/
-│  ├─ character.routes.ts
-│  ├─ health.route.ts
-│  └─ universe.routes.ts
-├─ app.ts
-└─ server.ts
-```
+- Defines entities.
+- Declares repository contracts.
+- Provides shared types.
+- Contains business rules.
 
-## Persistencia real con MongoDB Atlas
+The backend never redefines domain models.
 
-El backend conecta a MongoDB Atlas sin cambiar controllers, routes ni services; sólo cambia el wiring de infraestructura.
+---
 
-### Configuración
+## Persistence
 
-- Cluster: `AniverseDB`
-- Bases de datos usadas: `worldforge` y `worldforge_test`
-- Conexión por variable de entorno: `MONGO_URI`
+Persistence is implemented using MongoDB Atlas.
 
-En `.env`:
+Infrastructure currently includes:
 
-```env
-PORT=3001
-DNS_SERVERS=8.8.8.8,1.1.1.1
-MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER_HOST>/worldforge?retryWrites=true&w=majority
-```
+- Mongo schemas
+- Repository implementations
+- Data mappers
+- Database bootstrap
+- Connection management
 
-Notas:
+Switching the persistence layer does not require changes to controllers or application services.
 
-- El URI se obtiene en MongoDB Atlas → Connect → Drivers
-- No commitear credenciales reales
-- Si Node falla con `querySrv ECONNREFUSED`, revisar `DNS_SERVERS` o el DNS del sistema
+---
 
-## Conexión y arranque
+## REST API
 
-La conexión a Mongo se ejecuta antes de levantar el servidor.
+Currently implemented resources:
 
-Archivos clave:
+### Characters
 
-- `src/infra/db/mongo.connection.ts`
-- `src/infra/db/mongo.bootstrap.ts`
-- `src/server.ts`
+- Create
+- Get by ID
+- List
+- Update
+- Archive
 
-Integración:
+### Universes
 
-- `src/server.ts` carga `.env` o `.env.test` según `NODE_ENV`
-- `src/server.ts` aplica `DNS_SERVERS` antes de conectarse a MongoDB
-- `bootstrapMongoDB()` se ejecuta antes de `app.listen()`
-- Si Mongo falla, el backend no arranca
+- Create
+- Get by ID
+- List
+- Update
 
-## Persistencia de Character y Universe
+---
 
-Infraestructura disponible:
+## Design Principles
 
-- Schemas: `character.schema.ts`, `universe.schema.ts`
-- Mappers: `character.mongo-mapper.ts`, `universe.mongo-mapper.ts`
-- Repositorios: `mongo-character.repository.ts`, `mongo-universe.repository.ts`
+The backend follows a few core principles:
 
-En `Character`:
+- Layered architecture.
+- Shared domain model.
+- Dependency inversion through contracts.
+- Infrastructure isolated from business rules.
+- Environment-based configuration.
+- Testability as a first-class concern.
 
-- `_id` es string
-- `categories` se guarda como `string[]`
-- `notes` puede venir como `null` desde Mongo y se normaliza en el mapper
-- `archive` cambia el `status` a `ARCHIVED`
+---
 
-## Endpoints
+## Related Documentation
 
-### Character
-
-Base:
-<http://localhost:3001/characters>
-
-Crear: `POST /characters`
-
-```json
-{
-  "name": "Hu Tao",
-  "status": "DRAFT",
-  "categories": ["Caótico", "Emocional"],
-  "identity": "Equilibra humor y muerte.",
-  "inspirations": ["Genshin Impact"],
-  "notes": "Primer character persistido en Mongo"
-}
-```
-
-Obtener por ID: `GET /characters/:id`
-
-Listar: `GET /characters`
-
-Actualizar: `PATCH /characters/:id`
-
-```json
-{
-  "status": "ACTIVE",
-  "notes": "Actualizada"
-}
-```
-
-Archivar: `POST /characters/:id/archive`
-
-### Universe
-
-Base:
-<http://localhost:3001/universes>
-
-El backend también expone rutas para `universe` con el mismo esquema de persistencia Mongo.
+- Root README
+- Domain README
+- Frontend README
