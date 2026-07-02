@@ -1,34 +1,79 @@
-# 🌍 World-Forge
+# World Forge
 
-World-Forge es un **laboratorio de modelado narrativo y de personajes**, enfocado en
-diseñar universos, historias y personajes de forma estructurada y reutilizable.
+Personal full-stack application for structured worldbuilding, character management, and narrative modeling.
 
-El proyecto sigue un enfoque **domain-first**, donde el núcleo del sistema se modela
-antes de cualquier implementación técnica.
+World Forge was built as a personal project to practice full-stack development, domain-first architecture, and test automation from an SDET perspective.
 
----
+## Why I built it
 
-## 🧠 Filosofía del proyecto
+This project helps me model fictional universes, characters, stories, and narrative relationships in a reusable way.
 
-- El **Domain** es la fuente de verdad
-- Las historias no pertenecen a los personajes
-- Un personaje puede existir en múltiples universos
-- La infraestructura **no contamina** el dominio
+From a technical perspective, it allowed me to strengthen:
 
----
+- TypeScript
+- React
+- Node.js / Express
+- MongoDB / Mongoose
+- REST API design
+- Domain modeling
+- Playwright E2E testing
+- Monorepo organization
 
-## 🧱 Estructura del proyecto
+## Architecture
 
-world-forge/  
-├─ domain/ # Núcleo del sistema (TS puro)  
-│ ├─ models/ # Entidades: Character, Story, Arc, etc.  
-│ ├─ types/ # Tipos compartidos y enums  
-│ └─ contracts/ # Contratos (repositorios, servicios)  
-│  
-├─ apps/  
-│ ├─ backend/ # API (Express)  
-│ └─ frontend/ # UI (React + Vite)  
-│  
-├─ package.json  
-├─ tsconfig.json  
+World Forge follows a domain-first approach.
+
+The domain layer is treated as the source of truth and is kept independent from infrastructure, UI, and database concerns.
+
+## Repository structure
+
+```text
+world-forge/
+├─ packages/
+│  └─ domain/       # Shared domain models, types, and contracts
+├─ apps/
+│  ├─ backend/      # Express API
+│  └─ frontend/     # React + Vite UI
 └─ README.md
+```
+
+## Main features
+
+- Character management
+- Universe management
+- Status lifecycle handling
+- Reusable domain models
+- Backend API with Express
+- Frontend UI with React
+- End-to-end testing with Playwright
+
+## Engineering Practices
+
+World Forge is developed following modern software engineering practices, including:
+
+- Conventional Commits
+- Pull Request workflow
+- Monorepo architecture
+- Shared domain package
+- Environment-based configuration
+- Automated testing with Playwright
+
+## Testing approach
+
+The project includes E2E coverage focused on critical user flows such as character creation, editing, listing, filtering, and persistence.
+
+Testing is designed from an SDET perspective, prioritizing maintainability, reusable page objects, fixtures, and stable test data.
+
+## Documentation
+
+Each main area of the project has its own README:
+
+- Domain package
+- Backend app
+- Frontend app
+
+The root README provides the portfolio-level overview.
+
+## Portfolio note
+
+This is a personal project originally documented in Spanish for personal use. The public README is maintained in English to make the project easier to review by international recruiters and technical interviewers.
