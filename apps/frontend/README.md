@@ -6,6 +6,12 @@ It provides a modern React application for managing characters, universes, and o
 
 The application communicates with the backend through a REST API and was designed with maintainability, scalability, and automated testing as primary goals.
 
+This frontend is part of the World Forge monorepo.
+
+It cannot run as a standalone application because it depends on the backend REST API.
+
+For a complete local setup, clone the entire repository instead of only this package.
+
 ---
 
 ## Responsibilities
@@ -35,6 +41,20 @@ Business rules remain outside this application and are shared through the `domai
 - Lucide React
 - ESLint
 - Playwright
+
+---
+
+## Prerequisites
+
+Before running the frontend locally, make sure you have the following installed:
+
+- Node.js 22 or later
+- npm 10 or later
+- Git
+- The World Forge Backend project
+- MongoDB (local or MongoDB Atlas, depending on your backend configuration)
+
+The frontend depends on the backend API, so the backend must be configured and running before starting the application.
 
 ---
 
@@ -72,10 +92,10 @@ apps/frontend
 
 The frontend uses **Vite Modes** to switch between backend environments.
 
-| Mode | Environment File |
-|------|------------------|
-| Development | `.env.development` |
-| Test | `.env.test` |
+| Mode        | Environment File     |
+|-------------|----------------------|
+| Development | `.env.development`   |
+| Test        | `.env.test`          |
 
 Required environment variables:
 
@@ -101,66 +121,105 @@ VITE_API_BASE_URL=http://localhost:3002
 
 ## Getting Started
 
-Install frontend dependencies:
+### 1. Clone the repository
 
 ```bash
-cd apps/frontend
+git clone https://github.com/FerchoRL/world-forge.git
+
+cd world-forge
+```
+
+### 2. Install backend dependencies
+
+```bash
+cd apps/backend
+
 npm install
 ```
 
-Install backend dependencies:
+### 3. Install frontend dependencies
 
 ```bash
-cd ../backend
+cd ../frontend
+
 npm install
 ```
 
-Install Playwright browsers:
+### 4. Create the environment files
+
+Frontend:
+
+```text
+apps/frontend/.env.development
+apps/frontend/.env.test
+```
+
+Backend:
+
+```text
+apps/backend/.env
+apps/backend/.env.test
+```
+
+Example frontend configuration:
+
+```env
+VITE_API_BASE_URL=http://localhost:3001
+```
+
+Example testing configuration:
+
+```env
+VITE_API_BASE_URL=http://localhost:3002
+```
+
+### 5. Install Playwright browsers
 
 ```bash
 npx playwright install
 ```
 
-Or install only the browser required by this project:
+or
 
 ```bash
 npm run e2e:install
 ```
 
-Before starting the application, verify that the following files exist:
+### 6. Start the backend
 
-- `.env.development`
-- `.env.test`
-- `apps/backend/.env`
-- `apps/backend/.env.test`
-
-Typical local workflow:
-
-1. Start the backend.
-2. Start the frontend.
-3. Run the Playwright suite.
-
----
-
-## Running the Frontend
-
-Development mode:
+Development:
 
 ```bash
-cd apps/frontend
+cd apps/backend
+
 npm run dev
 ```
 
-Testing mode:
+Testing:
 
 ```bash
-cd apps/frontend
 npm run dev:test
 ```
 
-The application is available at:
+### 7. Start the frontend
+
+Development:
 
 ```bash
+cd apps/frontend
+
+npm run dev
+```
+
+Testing:
+
+```bash
+npm run dev:test
+```
+
+The application will be available at:
+
+```text
 http://localhost:5173
 ```
 
@@ -234,7 +293,7 @@ If the frontend was started with `npm run dev` instead of `npm run dev:test`, it
 ## Available Scripts
 
 | Script | Description |
-|---------|-------------|
+| --------- | ------------- |
 | `npm run dev` | Start Vite in development mode. |
 | `npm run dev:test` | Start Vite using the test environment. |
 | `npm run build` | Build the production bundle. |

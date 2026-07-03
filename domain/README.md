@@ -21,6 +21,45 @@ The domain acts as the single source of truth for the entire application.
 
 ---
 
+## How the Domain is Shared
+
+The domain package is shared across the frontend and backend through a TypeScript path alias.
+
+```text
+@world-forge/domain
+        │
+        ▼
+domain/index.ts
+```
+
+Rather than being built and published as an independent package, the domain source code is compiled together with the application that imports it.
+
+This approach keeps the project simple while ensuring both applications share the exact same business models, types, and contracts.
+
+---
+
+## Consumption Flow
+
+```text
+Frontend
+        \
+         \
+          @world-forge/domain
+         /
+        /
+Backend
+
+↓
+
+TypeScript Path Alias
+
+↓
+
+domain/index.ts
+```
+
+Both applications import the same source code, ensuring a single source of truth for the business model.
+
 ## Package Structure
 
 | Directory | Responsibility |

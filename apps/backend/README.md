@@ -4,7 +4,7 @@ The backend is the REST API of **World Forge**.
 
 It exposes the application services through Express while keeping business rules centralized in the shared `domain` package.
 
-The backend follows a layered architecture where the domain defines the business model and infrastructure provides concrete implementations such as MongoDB persistence.
+The backend follows a layered architecture where the domain defines the business model and the infrastructure layer provides concrete implementations such as MongoDB persistence.
 
 ---
 
@@ -13,12 +13,12 @@ The backend follows a layered architecture where the domain defines the business
 The backend is responsible for:
 
 - Exposing REST endpoints.
-- Orchestrating application services.
+- Coordinating application services.
 - Persisting domain entities.
 - Managing infrastructure concerns.
 - Consuming the shared `domain` package.
 
-Business rules remain outside the infrastructure layer and are shared across the entire application.
+Business rules remain independent from infrastructure and are shared across the application.
 
 ---
 
@@ -27,11 +27,11 @@ Business rules remain outside the infrastructure layer and are shared across the
 - Node.js
 - Express
 - TypeScript
-- tsx
+- MongoDB Atlas
+- Mongoose
 - dotenv
 - cors
-- mongoose
-- MongoDB Atlas
+- tsx
 
 ---
 
@@ -62,6 +62,140 @@ Responsibilities are clearly separated:
 
 ---
 
+## Prerequisites
+
+Before running the backend locally, make sure you have:
+
+- Node.js 22 or later
+- npm 10 or later
+- Git
+- MongoDB Atlas account (or a local MongoDB instance)
+- The complete World Forge repository
+
+The backend depends on the shared `packages/domain` package, therefore the repository should be cloned entirely.
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/FerchoRL/world-forge.git
+
+cd world-forge
+```
+
+### 2. Install dependencies
+
+```bash
+cd apps/backend
+
+npm install
+```
+
+### 3. Create the environment files
+
+Create the following files:
+
+```text
+apps/backend/.env
+apps/backend/.env.test
+```
+
+Example development configuration:
+
+```env
+PORT=3001
+
+DNS_SERVERS=8.8.8.8,1.1.1.1
+
+MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER>/worldforge
+```
+
+Example testing configuration:
+
+```env
+PORT=3002
+
+DNS_SERVERS=8.8.8.8,1.1.1.1
+
+MONGO_URI=mongodb+srv://<USER>:<PASSWORD>@<CLUSTER>/worldforge_test
+```
+
+Optional MongoDB timeout settings:
+
+```env
+MONGO_SERVER_SELECTION_TIMEOUT_MS=5000
+MONGO_CONNECT_TIMEOUT_MS=5000
+MONGO_SOCKET_TIMEOUT_MS=10000
+```
+
+### 4. Start the backend
+
+Development:
+
+```bash
+npm run dev
+```
+
+Testing:
+
+```bash
+npm run dev:test
+```
+
+The backend will be available at:
+
+```text
+http://localhost:3001
+```
+
+Testing environment:
+
+```text
+http://localhost:3002
+```
+
+---
+
+## Available Scripts
+
+| Script | Description |
+| --------- | ------------- |
+| `npm run start` | Starts the backend using `.env`. |
+| `npm run dev` | Starts the backend in watch mode using `.env`. |
+| `npm run start:test` | Starts the backend using `.env.test`. |
+| `npm run dev:test` | Starts the backend in watch mode using `.env.test`. |
+
+---
+
+## Environment Notes
+
+- Environment variables are loaded from `.env` or `.env.test`.
+- `DNS_SERVERS` provides a fallback when local DNS resolution fails with MongoDB Atlas.
+- MongoDB timeout values are optional.
+- The backend intentionally fails to start if the database connection cannot be established.
+
+---
+
+## Health Check
+
+```text
+GET /health
+```
+
+Expected response:
+
+```json
+{
+  "status": "ok",
+  "service": "world-forge-backend"
+}
+```
+
+---
+
 ## Project Structure
 
 ```text
@@ -87,85 +221,6 @@ apps/backend/src
 
 ---
 
-## Running the Backend
-
-Install dependencies:
-
-```bash
-cd apps/backend
-npm install
-```
-
-Start the application:
-
-```bash
-npm run start
-```
-
-Development mode:
-
-```bash
-npm run dev
-```
-
-Testing environment:
-
-```bash
-npm run dev:test
-```
-
-Default server:
-
-```text
-http://localhost:3001
-```
-
----
-
-## Environment Configuration
-
-Development:
-
-```env
-PORT=3001
-DNS_SERVERS=8.8.8.8,1.1.1.1
-MONGO_URI=<your_connection_string>
-```
-
-Testing:
-
-```env
-PORT=3002
-DNS_SERVERS=8.8.8.8,1.1.1.1
-MONGO_URI=<your_connection_string>
-```
-
-### Notes
-
-- Environment variables are loaded from `.env` or `.env.test`.
-- `DNS_SERVERS` provides a fallback when local DNS resolution fails with MongoDB Atlas.
-- MongoDB timeout values are optional.
-- The backend intentionally fails to start if the database connection cannot be established.
-
----
-
-## Health Check
-
-```text
-GET /health
-```
-
-Response:
-
-```json
-{
-  "status": "ok",
-  "service": "world-forge-backend"
-}
-```
-
----
-
 ## Domain Integration
 
 The backend consumes the shared `@world-forge/domain` package.
@@ -173,8 +228,8 @@ The backend consumes the shared `@world-forge/domain` package.
 The domain layer:
 
 - Defines entities.
-- Declares repository contracts.
 - Provides shared types.
+- Declares repository contracts.
 - Contains business rules.
 
 The backend never redefines domain models.
@@ -185,21 +240,21 @@ The backend never redefines domain models.
 
 Persistence is implemented using MongoDB Atlas.
 
-Infrastructure currently includes:
+Current infrastructure includes:
 
-- Mongo schemas
+- MongoDB schemas
 - Repository implementations
 - Data mappers
 - Database bootstrap
 - Connection management
 
-Switching the persistence layer does not require changes to controllers or application services.
+Changing the persistence layer should not require modifications to controllers or application services.
 
 ---
 
 ## REST API
 
-Currently implemented resources:
+Current resources:
 
 ### Characters
 
@@ -218,16 +273,18 @@ Currently implemented resources:
 
 ---
 
-## Design Principles
+## Engineering Practices
 
-The backend follows a few core principles:
+The backend follows modern software engineering practices, including:
 
-- Layered architecture.
-- Shared domain model.
-- Dependency inversion through contracts.
-- Infrastructure isolated from business rules.
-- Environment-based configuration.
-- Testability as a first-class concern.
+- Layered architecture
+- Dependency inversion
+- Repository pattern
+- Shared domain package
+- Environment-based configuration
+- Conventional Commits
+- Pull Request workflow
+- Testable application services
 
 ---
 
